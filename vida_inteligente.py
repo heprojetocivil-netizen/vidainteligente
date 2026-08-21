@@ -10,106 +10,80 @@ st.set_page_config(page_title="VIDA INTELIGENTE", layout="wide")
 # --- ESTILO CSS ---
 st.markdown("""
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-    .stApp { background-color: #FFFFFF; color: #000000; font-family: 'DM Sans', sans-serif; }
-    [data-testid="stSidebar"] { display: none; }
+    .stApp { background-color:#F8F9FA; font-family:'Inter',sans-serif; }
+    [data-testid="stSidebar"] { display:none; }
 
-    .stTextInput>div>div>input,
-    .stTextArea>div>textarea,
-    .stSelectbox>div>div>div {
-        background-color: #F0F4FF !important;
-        color: #000000 !important;
-        border: 1px solid #6366F1 !important;
-        font-family: 'DM Sans', sans-serif !important;
+    .stTextInput>div>div>input, .stTextArea>div>textarea,
+    .stSelectbox>div>div>div, .stNumberInput>div>div>input {
+        background-color:#FFFFFF !important; color:#1A1A2E !important;
+        border:1px solid #CED4DA !important; font-family:'Inter',sans-serif !important;
     }
 
     .stButton>button {
-        width: 100%; border-radius: 12px; height: 3.5em;
-        background: linear-gradient(135deg, #4338CA, #6366F1) !important;
-        color: white !important; font-weight: 600; border: none;
-        box-shadow: 2px 2px 8px rgba(67,56,202,0.25);
-        font-family: 'DM Sans', sans-serif !important;
-        transition: all 0.2s ease;
+        width:100%; border-radius:10px; height:3.2em;
+        background:linear-gradient(135deg,#495057,#343A40) !important; color:white !important;
+        font-weight:600; border:none; box-shadow:2px 2px 8px rgba(0,0,0,0.1);
+        font-family:'Inter',sans-serif !important; transition:all 0.2s ease;
     }
-    .stButton>button *, .stButton>button p { color: white !important; }
-    .stButton>button:hover { background: linear-gradient(135deg, #3730A3, #4338CA) !important; transform: translateY(-1px); }
+    .stButton>button:hover { background:linear-gradient(135deg,#343A40,#212529) !important; transform:translateY(-1px); }
+    .stApp .stButton>button, .stApp .stButton>button p,
+    .stApp .stButton>button span, .stApp .stButton>button div { color:white !important; }
 
-    h1, h2, h3 { font-family: 'Playfair Display', serif !important; color: #1A1A2E !important; }
-    p, span, label, div { color: #1A1A2E !important; font-family: 'DM Sans', sans-serif; }
+    .stApp h1, .stApp h2, .stApp h3 { color:#1A1A2E !important; font-family:'Inter',sans-serif !important; font-weight:700 !important; }
 
-    .card {
-        background: linear-gradient(135deg, #F0F4FF 0%, #E0E7FF 100%);
-        padding: 22px; border-radius: 16px;
-        border: 1px solid #6366F1; margin-bottom: 15px;
-        color: #1A1A2E; box-shadow: 0 2px 12px rgba(67,56,202,0.08);
-        white-space: pre-wrap;
-    }
-    .card-dark {
-        background: linear-gradient(135deg, #1E1B4B 0%, #15123A 100%);
-        padding: 22px; border-radius: 16px;
-        border: 1px solid #4338CA; margin-bottom: 15px;
-        white-space: pre-wrap;
-    }
-    .card-dark, .card-dark * { color: #C7D2FE !important; }
+    .card { background:linear-gradient(135deg,#F1F3F5,#E9ECEF); padding:20px; border-radius:14px; border:1px solid #CED4DA; margin-bottom:14px; white-space:normal; word-wrap:break-word; }
+    .stApp .card, .stApp .card p, .stApp .card span, .stApp .card div, .stApp .card strong, .stApp .card em { color:#1A1A2E !important; }
 
-    .card-green { background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); padding: 22px; border-radius: 16px; border: 1px solid #86EFAC; margin-bottom: 15px; white-space: pre-wrap; }
-    .card-orange { background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%); padding: 22px; border-radius: 16px; border: 1px solid #FDBA74; margin-bottom: 15px; white-space: pre-wrap; }
-    .card-purple { background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%); padding: 22px; border-radius: 16px; border: 1px solid #C4B5FD; margin-bottom: 15px; white-space: pre-wrap; }
-    .card-pink { background: linear-gradient(135deg, #FFF0F5 0%, #FFE4EE 100%); padding: 22px; border-radius: 16px; border: 1px solid #FFB6C1; margin-bottom: 15px; white-space: pre-wrap; }
-    .card-red { background: linear-gradient(135deg, #FFF5F5 0%, #FEE2E2 100%); padding: 22px; border-radius: 16px; border: 1px solid #FCA5A5; margin-bottom: 15px; white-space: pre-wrap; }
-    .card-blue { background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%); padding: 22px; border-radius: 16px; border: 1px solid #93C5FD; margin-bottom: 15px; white-space: pre-wrap; }
+    .card-dark { background:linear-gradient(135deg,#E9ECEF,#DEE2E6); padding:20px; border-radius:14px; border:1px solid #ADB5BD; margin-bottom:14px; white-space:normal; word-wrap:break-word; }
+    .stApp .card-dark, .stApp .card-dark p, .stApp .card-dark span, .stApp .card-dark div, .stApp .card-dark strong { color:#1A1A2E !important; }
 
-    .badge { background: #4338CA; color: white !important; padding: 4px 14px; border-radius: 20px; font-size: 0.78em; font-weight: 600; display: inline-block; margin: 2px; }
-    .badge-verde { background: #059669; color: white !important; padding: 4px 14px; border-radius: 20px; font-size: 0.78em; font-weight: 600; display: inline-block; margin: 2px; }
-    .badge-vermelho { background: #DC2626; color: white !important; padding: 4px 14px; border-radius: 20px; font-size: 0.78em; font-weight: 600; display: inline-block; margin: 2px; }
-    .badge-amarelo { background: #D97706; color: white !important; padding: 4px 14px; border-radius: 20px; font-size: 0.78em; font-weight: 600; display: inline-block; margin: 2px; }
+    .card-green { background:linear-gradient(135deg,#F0FDF4,#DCFCE7); padding:20px; border-radius:14px; border:1px solid #86EFAC; margin-bottom:14px; white-space:normal; word-wrap:break-word; }
+    .stApp .card-green, .stApp .card-green p, .stApp .card-green span, .stApp .card-green div { color:#14532D !important; }
 
-    .stat-box { background: #F0F4FF; border-radius: 12px; padding: 18px; text-align: center; border: 1px solid #6366F1; }
-    .stat-numero { font-size: 2em; font-weight: 700; color: #4338CA !important; font-family: 'Playfair Display', serif; }
+    .card-blue { background:linear-gradient(135deg,#EFF6FF,#DBEAFE); padding:20px; border-radius:14px; border:1px solid #93C5FD; margin-bottom:14px; white-space:normal; word-wrap:break-word; }
+    .stApp .card-blue, .stApp .card-blue p, .stApp .card-blue span, .stApp .card-blue div { color:#1E3A8A !important; }
 
-    .hist-item { background: #F0F4FF; border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; border-left: 4px solid #6366F1; }
+    .card-red { background:linear-gradient(135deg,#FFF5F5,#FEE2E2); padding:20px; border-radius:14px; border:1px solid #FECACA; margin-bottom:14px; white-space:normal; word-wrap:break-word; }
+    .stApp .card-red, .stApp .card-red p, .stApp .card-red span, .stApp .card-red div { color:#7F1D1D !important; }
 
-    .perfil-btn>button { background: linear-gradient(135deg, #4338CA, #6366F1) !important; color: white !important; font-weight: 700 !important; border-radius: 12px !important; height: 3em !important; }
-    .perfil-btn>button *, .perfil-btn>button p { color: white !important; }
+    .card-yellow { background:linear-gradient(135deg,#FFFBEB,#FEF3C7); padding:18px; border-radius:12px; border:1px solid #FCD34D; margin-bottom:12px; white-space:normal; word-wrap:break-word; }
+    .stApp .card-yellow, .stApp .card-yellow p, .stApp .card-yellow span, .stApp .card-yellow div { color:#78350F !important; }
 
-    .area-vida-box {
-        background: #FFFFFF; border: 1px solid #C7D2FE; border-radius: 14px;
-        padding: 16px; margin-bottom: 10px;
-    }
-    .area-vida-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
-    .area-vida-nota { font-family:'Playfair Display',serif; font-size:1.6em; font-weight:700; }
-    .barra-bg { background:#E2E8F0; border-radius:999px; height:12px; overflow:hidden; }
-    .barra-fill { height:100%; border-radius:999px; transition: width 0.5s ease; }
+    .stat-box { background:#FFFFFF; border-radius:12px; padding:16px; text-align:center; border:1px solid #CED4DA; }
+    .stApp .stat-box div, .stApp .stat-box span, .stApp .stat-box p { color:#1A1A2E !important; }
+    .stApp .stat-numero, .stat-numero { font-size:2em; font-weight:700; color:#495057 !important; }
 
-    .missao-dia-box {
-        background: linear-gradient(135deg, #1E1B4B, #15123A);
-        border: 2px solid #6366F1; border-radius: 18px; padding: 22px; margin: 14px 0;
-    }
-    .missao-dia-box * { color: #E0E7FF !important; }
-    .missao-item { background: rgba(255,255,255,0.08); border-radius:10px; padding:10px 14px; margin-bottom:8px; }
+    .hist-item { background:#FFFFFF; border-radius:10px; padding:12px 16px; margin-bottom:8px; border-left:4px solid #CED4DA; }
+    .stApp .hist-item, .stApp .hist-item p, .stApp .hist-item span, .stApp .hist-item div, .stApp .hist-item small { color:#1A1A2E !important; }
 
-    .conquista-card {
-        background: linear-gradient(135deg,#FFFBEB,#FEF3C7); border: 1px solid #F59E0B;
-        border-radius: 12px; padding: 12px 16px; margin-bottom: 8px;
-        display:flex; align-items:center; gap:12px;
-    }
-    .conquista-bloqueada { background: #F1F5F9; border: 1px dashed #CBD5E1; opacity: 0.6; }
-    .conquista-emoji { font-size: 1.8em; }
+    .badge { background:#495057; color:white !important; padding:4px 12px; border-radius:20px; font-size:0.78em; font-weight:600; display:inline-block; margin:2px; }
+    .badge-verde { background:#059669; color:white !important; padding:4px 12px; border-radius:20px; font-size:0.78em; font-weight:600; display:inline-block; margin:2px; }
+    .badge-amarelo { background:#B45309; color:white !important; padding:4px 12px; border-radius:20px; font-size:0.78em; font-weight:600; display:inline-block; margin:2px; }
+    .badge-azul { background:#1D4ED8; color:white !important; padding:4px 12px; border-radius:20px; font-size:0.78em; font-weight:600; display:inline-block; margin:2px; }
+    .badge-roxo { background:#6D28D9; color:white !important; padding:4px 12px; border-radius:20px; font-size:0.78em; font-weight:600; display:inline-block; margin:2px; }
 
-    .toast-conquista {
-        background: linear-gradient(135deg,#FEF3C7,#FDE68A); border: 2px solid #F59E0B;
-        border-radius: 14px; padding: 14px 18px; margin: 10px 0; text-align:center;
-    }
+    .divider { border:none; height:1px; background:linear-gradient(to right,transparent,#CED4DA,transparent); margin:18px 0; }
 
-    .encaminhamento-box {
-        background: linear-gradient(135deg,#EFF6FF,#DBEAFE); border: 2px dashed #3B82F6;
-        border-radius: 14px; padding: 16px 20px; margin: 10px 0;
-    }
+    .chat-user { background:#FFFFFF; border:1px solid #CED4DA; border-radius:12px 12px 4px 12px; padding:12px 16px; margin:8px 0; }
+    .stApp .chat-user, .stApp .chat-user p, .stApp .chat-user span, .stApp .chat-user div { color:#1A1A2E !important; }
 
-    .disclaimer { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 10px 14px; font-size: 0.78em; color: #92400E; margin-top: 14px; }
+    .chat-persona { background:#F8F9FA; border:1px solid #CED4DA; border-radius:4px 12px 12px 12px; padding:12px 16px; margin:8px 0; }
+    .stApp .chat-persona, .stApp .chat-persona p, .stApp .chat-persona span, .stApp .chat-persona div { color:#1A1A2E !important; }
 
-    .divider { border: none; height: 1px; background: linear-gradient(to right, transparent, #6366F1, transparent); margin: 20px 0; }
+    .questao-box { background:#FFFFFF; border:2px solid #CED4DA; border-radius:12px; padding:18px; margin-bottom:14px; }
+    .stApp .questao-box, .stApp .questao-box p, .stApp .questao-box span, .stApp .questao-box div { color:#1A1A2E !important; }
+
+    .avaliacao-box { background:#FFFFFF; border:2px solid #CED4DA; border-radius:14px; padding:18px; margin-bottom:12px; }
+    .stApp .avaliacao-box, .stApp .avaliacao-box p, .stApp .avaliacao-box span, .stApp .avaliacao-box div { color:#1A1A2E !important; }
+
+    .meta-box { background:#FFFFFF; border:2px solid #CED4DA; border-radius:12px; padding:16px; text-align:center; margin:10px 0; }
+    .stApp .meta-box, .stApp .meta-box div, .stApp .meta-box span { color:#1A1A2E !important; }
+    .stApp .meta-numero { font-size:2em; font-weight:700; color:#495057 !important; }
+
+    .chat-scroll-container { max-height:40vh; overflow-y:auto; display:flex; flex-direction:column; scroll-behavior:smooth; padding-bottom:4px; }
+    .chat-scroll-container > * { flex-shrink:0; }
     </style>
 """, unsafe_allow_html=True)
 
@@ -242,7 +216,7 @@ PRINCÍPIOS:
                 {"role": "system", "content": system},
                 {"role": "user", "content": prompt},
             ],
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
         )
         return response.choices[0].message.content
     except Exception as e:
@@ -286,7 +260,6 @@ def barra_salvar():
             unsafe_allow_html=True
         )
     with col_btn:
-        st.markdown("<br>", unsafe_allow_html=True)
         st.download_button(
             label="💾 SALVAR MEUS DADOS (.json)",
             data=gerar_json_sessao(),
@@ -311,7 +284,6 @@ def renderizar_encaminhamento(app_info: dict):
 if st.session_state.etapa == "Login":
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
-        st.markdown("<br><br>", unsafe_allow_html=True)
         st.title("🧠 VIDA INTELIGENTE")
         st.markdown("**Seu Gerente Pessoal de Vida com Inteligência Artificial — organiza, planeja e acompanha sua evolução todos os dias**")
 
@@ -350,7 +322,7 @@ if st.session_state.etapa == "Login":
             st.markdown("<hr class='divider'>", unsafe_allow_html=True)
             st.markdown("**Ou entre com outro nome:**")
 
-        nome  = st.text_input("Seu Nome:")
+        nome = st.text_input("Seu Nome:", key="input_nome_login")
         chave = st.text_input("Sua Chave API da Groq:", type="password", key="chave_nova")
 
         if not perfis:
@@ -424,7 +396,6 @@ elif st.session_state.etapa == "App":
             st.title(f"Olá, {st.session_state.usuario}! 🧠")
             st.markdown("<span class='badge'>Gerente Pessoal Ativo</span>", unsafe_allow_html=True)
         with col_r:
-            st.markdown("<br>", unsafe_allow_html=True)
             if st.button("🚪 Sair"):
                 for k in list(st.session_state.keys()):
                     del st.session_state[k]
@@ -445,7 +416,6 @@ elif st.session_state.etapa == "App":
                     st.rerun()
                 except Exception:
                     st.error("Arquivo inválido.")
-            st.markdown("<br>", unsafe_allow_html=True)
 
         st.markdown("### 🏠 Painel da Vida")
         st.markdown("Avalie de 0 a 10 cada área. Isso alimenta todos os planos que a IA cria para você.")
@@ -455,7 +425,7 @@ elif st.session_state.etapa == "App":
             col = col_a if i % 2 == 0 else col_b
             with col:
                 nota_atual = st.session_state.notas_areas_vida.get(area, 5)
-                cor = "#22C55E" if nota_atual >= 7 else ("#F59E0B" if nota_atual >= 4 else "#EF4444")
+                cor = "#22C55E" if nota_atual >= 7 else ("#B45309" if nota_atual >= 4 else "#B91C1C")
                 st.markdown(f"""
                 <div class="area-vida-box">
                     <div class="area-vida-header">
@@ -471,8 +441,7 @@ elif st.session_state.etapa == "App":
         media_geral = round(sum(st.session_state.notas_areas_vida.values()) / len(AREAS_VIDA), 1)
         area_mais_fraca = min(st.session_state.notas_areas_vida, key=st.session_state.notas_areas_vida.get)
 
-        st.markdown("<br>", unsafe_allow_html=True)
-        cor_media = "#22C55E" if media_geral >= 7 else ("#F59E0B" if media_geral >= 4 else "#EF4444")
+        cor_media = "#22C55E" if media_geral >= 7 else ("#B45309" if media_geral >= 4 else "#B91C1C")
         st.markdown(f"""
         <div class="card" style="text-align:center;">
             <div style="font-size:0.85em;color:#555;">SUA MÉDIA GERAL DE VIDA</div>
@@ -486,7 +455,6 @@ elif st.session_state.etapa == "App":
             st.session_state['area_foco_objetivo'] = area_mais_fraca
             st.rerun()
 
-        st.markdown("<br>", unsafe_allow_html=True)
 
         c1, c2, c3, c4 = st.columns(4)
         c1.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.historico_planos)}</div><div>Planos criados</div></div>", unsafe_allow_html=True)
@@ -494,7 +462,6 @@ elif st.session_state.etapa == "App":
         c3.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.projetos_ativos)}</div><div>Projetos ativos</div></div>", unsafe_allow_html=True)
         c4.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.conquistas_desbloqueadas)}</div><div>Conquistas</div></div>", unsafe_allow_html=True)
 
-        st.markdown("<br>", unsafe_allow_html=True)
         st.markdown("<div class='card'>💡 <em>'Você não precisa ser perfeito em todas as áreas. Precisa saber qual delas merece sua atenção agora.'</em></div>", unsafe_allow_html=True)
 
         st.markdown("### 🗺️ O que cada painel faz")
@@ -678,7 +645,6 @@ elif st.session_state.etapa == "App":
             st.session_state.missoes_concluidas_hoje_temp = concluidas_hoje
             pct = round(len(concluidas_hoje) / len(st.session_state.missoes_hoje) * 100) if st.session_state.missoes_hoje else 0
 
-            st.markdown("<br>", unsafe_allow_html=True)
             st.markdown(f"""
             <div class="missao-dia-box">
                 <div style="text-align:center;font-size:1.3em;font-weight:700;">{pct}% concluído hoje</div>
@@ -826,12 +792,10 @@ elif st.session_state.etapa == "App":
                     st.rerun()
 
         if st.session_state.habitos_ativos:
-            st.markdown("<br>", unsafe_allow_html=True)
             st.markdown("### 📋 Seus hábitos ativos")
             for h in st.session_state.habitos_ativos:
                 st.markdown(f"<span class='badge-verde'>🔥 {h}</span>", unsafe_allow_html=True)
 
-            st.markdown("<br>", unsafe_allow_html=True)
             if st.button("🧠 PEDIR ESTRATÉGIA PARA CONSOLIDAR MEUS HÁBITOS"):
                 with st.spinner("Criando estratégia..."):
                     prompt = (
@@ -1061,7 +1025,6 @@ elif st.session_state.etapa == "App":
                 </div>
                 """, unsafe_allow_html=True)
 
-        st.markdown("<br>", unsafe_allow_html=True)
         pct_conquistas = round(len(st.session_state.conquistas_desbloqueadas) / len(CONQUISTAS_DEFINIDAS) * 100)
         st.markdown(f"<div class='card' style='text-align:center;'>🎖️ Você desbloqueou <strong>{len(st.session_state.conquistas_desbloqueadas)}/{len(CONQUISTAS_DEFINIDAS)}</strong> conquistas ({pct_conquistas}%)</div>", unsafe_allow_html=True)
 
