@@ -84,6 +84,8 @@ st.markdown("""
 
     .chat-scroll-container { max-height:40vh; overflow-y:auto; display:flex; flex-direction:column; scroll-behavior:smooth; padding-bottom:4px; }
     .chat-scroll-container > * { flex-shrink:0; }
+    
+
     </style>
 """, unsafe_allow_html=True)
 
@@ -268,6 +270,15 @@ def barra_salvar():
             use_container_width=True,
         )
     st.markdown("<hr class='divider'>", unsafe_allow_html=True)
+    st.markdown("""<style>
+    .dica-nav{font-size:0.72em;color:#94A3B8;text-align:center;padding:2px 0 6px;}
+    .dica-mobile{display:none;}
+    .dica-desktop{display:block;}
+    @media(max-width:768px){.dica-mobile{display:block;}.dica-desktop{display:none;}}
+    </style>
+    <div class='dica-nav dica-mobile'>👆 Deslize o dedo para navegar entre as abas</div>
+    <div class='dica-nav dica-desktop'>📋 Clique no ícone acima para abrir o menu completo</div>
+    """, unsafe_allow_html=True)
 
 def renderizar_encaminhamento(app_info: dict):
     st.markdown(f"""
@@ -282,8 +293,7 @@ def renderizar_encaminhamento(app_info: dict):
 # TELA: LOGIN
 # ============================================================
 if st.session_state.etapa == "Login":
-    col1, col2, col3 = st.columns([1, 2, 1])
-    with col2:
+    with st.container():
         st.title("🧠 VIDA INTELIGENTE")
         st.markdown("**Seu Gerente Pessoal de Vida com Inteligência Artificial — organiza, planeja e acompanha sua evolução todos os dias**")
 
@@ -303,22 +313,27 @@ if st.session_state.etapa == "Login":
             chave_rapida = st.text_input("🔑 Sua Chave API da Groq:", type="password", key="chave_rapida")
             for nome_p in perfis:
                 dados_p = carregar_perfil_cache(nome_p)
-                total_p = len(dados_p.get('historico_planos', [])) if dados_p else 0
                 st.markdown('<div class="perfil-btn">', unsafe_allow_html=True)
-                if st.button(
-                    f"🧠 {nome_p}  —  {total_p} planos gerados",
-                    key=f"perfil_{nome_p}",
-                    use_container_width=True
-                ):
-                    if not chave_rapida.strip():
-                        st.warning("Cole sua chave API acima antes de entrar.")
-                    else:
-                        st.session_state.usuario = nome_p
-                        st.session_state.api_key = chave_rapida
-                        carregar_json_sessao(dados_p)
-                        st.session_state.etapa = "App"
+                col_pf, col_del = st.columns([5,1])
+                with col_pf:
+                    if st.button(
+                        f"🧠 {nome_p}  —",
+                        key=f"perfil_{nome_p}",
+                        use_container_width=True
+                    ):
+                        if not chave_rapida.strip():
+                            st.warning("Cole sua chave API acima antes de entrar.")
+                        else:
+                            st.session_state.usuario = nome_p
+                            st.session_state.api_key = chave_rapida
+                            carregar_json_sessao(dados_p)
+                            st.session_state.etapa = "App"
+                            st.rerun()
+                    st.markdown('</div>', unsafe_allow_html=True)
+                with col_del:
+                    if st.button("🗑️", key=f"del_{nome_p}", help=f"Remover {nome_p}"):
+                        _cache["perfis"].pop(nome_p, None)
                         st.rerun()
-                st.markdown('</div>', unsafe_allow_html=True)
             st.markdown("<hr class='divider'>", unsafe_allow_html=True)
             st.markdown("**Ou entre com outro nome:**")
 
@@ -356,6 +371,7 @@ if st.session_state.etapa == "Login":
             else:
                 st.warning("Preencha nome e chave API.")
 
+        st.info("💻 **Dica:** Pela complexidade dos agentes, no computador a experiência é mais agradável.")
         st.markdown("🔑 Não tem chave Groq? Crie grátis em <a href='https://console.groq.com/keys' target='_blank' style='color:#4338CA;font-weight:600;'>console.groq.com/keys</a>", unsafe_allow_html=True)
 
 # ============================================================
@@ -363,27 +379,44 @@ if st.session_state.etapa == "Login":
 # ============================================================
 elif st.session_state.etapa == "App":
 
-    barra_salvar()
 
-    # NAVBAR — 2 linhas
-    st.markdown("**Painel:**")
-    cols1 = st.columns(7)
-    paginas1 = [("🏠","Home"),("🎯","Objetivos"),("📅","Planejamento"),("🚀","MissaoDia"),("📋","Projetos"),("⏰","Tempo"),("🔥","Habitos")]
-    labels1 = {"Home":"Painel da Vida","Objetivos":"Objetivos Inteligentes","Planejamento":"Planejamento Inteligente",
-               "MissaoDia":"Missão do Dia","Projetos":"Organizador de Projetos","Tempo":"Organizador do Tempo","Habitos":"Hábitos"}
-    for i,(icone,pag) in enumerate(paginas1):
-        if cols1[i].button(icone, key=f"nav1_{pag}", help=labels1[pag]):
-            st.session_state.pagina = pag
-            st.rerun()
+    # NAVBAR
+    _nav_pgs = ['Home', 'Objetivos', 'Planejamento', 'MissaoDia', 'Projetos', 'Tempo', 'Habitos', 'Diario', 'Metas', 'Crise', 'Revisao', 'Relatorio', 'Conquistas', 'Decisoes']
+    _nav_ics = ['🏠', '🎯', '📅', '🚀', '📋', '⏰', '🔥', '📖', '🏆', '🚨', '🌙', '📈', '🎖️', '❤️']
+    _nav_lbs = ['Painel da Vida', 'Objetivos Inteligentes', 'Planejamento Inteligente', 'Missão do Dia', 'Organizador de Projetos', 'Organizador do Tempo', 'Hábitos', 'Diário Inteligente', 'Grandes Metas', 'Modo Crise', 'Revisão Noturna', 'Relatório Semanal', 'Sistema de Conquistas', 'Central de Decisões']
+    _nav_idx = _nav_pgs.index(st.session_state.pagina) if st.session_state.pagina in _nav_pgs else 0
+    if '_menu_open' not in st.session_state: st.session_state['_menu_open'] = False
 
-    cols2 = st.columns(7)
-    paginas2 = [("📖","Diario"),("🏆","Metas"),("🚨","Crise"),("🌙","Revisao"),("📈","Relatorio"),("🎖️","Conquistas"),("❤️","Decisoes")]
-    labels2 = {"Diario":"Diário Inteligente","Metas":"Grandes Metas","Crise":"Modo Crise","Revisao":"Revisão Noturna",
-               "Relatorio":"Relatório Semanal","Conquistas":"Sistema de Conquistas","Decisoes":"Central de Decisões"}
-    for i,(icone,pag) in enumerate(paginas2):
-        if cols2[i].button(icone, key=f"nav2_{pag}", help=labels2[pag]):
-            st.session_state.pagina = pag
-            st.rerun()
+    _cl, _cc, _cr, _cm = st.columns([1, 6, 1, 1])
+    with _cl:
+        if st.button("‹", key="nav_prev", use_container_width=True, disabled=_nav_idx==0):
+            st.session_state.pagina = _nav_pgs[_nav_idx-1]; st.rerun()
+    with _cc:
+        st.markdown(f"<div style='text-align:center;padding:7px 0;font-weight:700;font-size:0.95em;color:#1A1A2E;'>{_nav_lbs[_nav_idx]}<br><span style='font-size:0.65em;color:#94A3B8;'>{_nav_idx+1}/{len(_nav_pgs)}</span></div>", unsafe_allow_html=True)
+    with _cr:
+        if st.button("›", key="nav_next", use_container_width=True, disabled=_nav_idx==len(_nav_pgs)-1):
+            st.session_state.pagina = _nav_pgs[_nav_idx+1]; st.rerun()
+    with _cm:
+        if st.button("📋", key="nav_menu", use_container_width=True):
+            st.session_state['_menu_open'] = not st.session_state['_menu_open']; st.rerun()
+
+    if st.session_state['_menu_open']:
+        _d1 = st.columns(7)
+        if _d1[0].button("🏠", key="dk1_Home", help="Painel da Vida", use_container_width=True): st.session_state.pagina="Home"; st.rerun()
+        if _d1[1].button("🎯", key="dk1_Objetivos", help="Objetivos Inteligentes", use_container_width=True): st.session_state.pagina="Objetivos"; st.rerun()
+        if _d1[2].button("📅", key="dk1_Planejamento", help="Planejamento Inteligente", use_container_width=True): st.session_state.pagina="Planejamento"; st.rerun()
+        if _d1[3].button("🚀", key="dk1_MissaoDia", help="Missão do Dia", use_container_width=True): st.session_state.pagina="MissaoDia"; st.rerun()
+        if _d1[4].button("📋", key="dk1_Projetos", help="Organizador de Projetos", use_container_width=True): st.session_state.pagina="Projetos"; st.rerun()
+        if _d1[5].button("⏰", key="dk1_Tempo", help="Organizador do Tempo", use_container_width=True): st.session_state.pagina="Tempo"; st.rerun()
+        if _d1[6].button("🔥", key="dk1_Habitos", help="Hábitos", use_container_width=True): st.session_state.pagina="Habitos"; st.rerun()
+        _d2 = st.columns(7)
+        if _d2[0].button("📖", key="dk2_Diario", help="Diário Inteligente", use_container_width=True): st.session_state.pagina="Diario"; st.rerun()
+        if _d2[1].button("🏆", key="dk2_Metas", help="Grandes Metas", use_container_width=True): st.session_state.pagina="Metas"; st.rerun()
+        if _d2[2].button("🚨", key="dk2_Crise", help="Modo Crise", use_container_width=True): st.session_state.pagina="Crise"; st.rerun()
+        if _d2[3].button("🌙", key="dk2_Revisao", help="Revisão Noturna", use_container_width=True): st.session_state.pagina="Revisao"; st.rerun()
+        if _d2[4].button("📈", key="dk2_Relatorio", help="Relatório Semanal", use_container_width=True): st.session_state.pagina="Relatorio"; st.rerun()
+        if _d2[5].button("🎖️", key="dk2_Conquistas", help="Sistema de Conquistas", use_container_width=True): st.session_state.pagina="Conquistas"; st.rerun()
+        if _d2[6].button("❤️", key="dk2_Decisoes", help="Central de Decisões", use_container_width=True): st.session_state.pagina="Decisoes"; st.rerun()
 
     st.markdown("<hr class='divider'>", unsafe_allow_html=True)
 
