@@ -380,730 +380,711 @@ if st.session_state.etapa == "Login":
 elif st.session_state.etapa == "App":
 
 
-    # NAVBAR
-    _nav_pgs = ['Home', 'Objetivos', 'Planejamento', 'MissaoDia', 'Projetos', 'Tempo', 'Habitos', 'Diario', 'Metas', 'Crise', 'Revisao', 'Relatorio', 'Conquistas', 'Decisoes']
-    _nav_ics = ['🏠', '🎯', '📅', '🚀', '📋', '⏰', '🔥', '📖', '🏆', '🚨', '🌙', '📈', '🎖️', '❤️']
-    _nav_lbs = ['Painel da Vida', 'Objetivos Inteligentes', 'Planejamento Inteligente', 'Missão do Dia', 'Organizador de Projetos', 'Organizador do Tempo', 'Hábitos', 'Diário Inteligente', 'Grandes Metas', 'Modo Crise', 'Revisão Noturna', 'Relatório Semanal', 'Sistema de Conquistas', 'Central de Decisões']
-    _nav_idx = _nav_pgs.index(st.session_state.pagina) if st.session_state.pagina in _nav_pgs else 0
-    if '_menu_open' not in st.session_state: st.session_state['_menu_open'] = False
 
-    _cl, _cc, _cr, _cm = st.columns([1, 6, 1, 1])
-    with _cl:
-        if st.button("‹", key="nav_prev", use_container_width=True, disabled=_nav_idx==0):
-            st.session_state.pagina = _nav_pgs[_nav_idx-1]; st.rerun()
-    with _cc:
-        st.markdown(f"<div style='text-align:center;padding:7px 0;font-weight:700;font-size:0.95em;color:#1A1A2E;'>{_nav_lbs[_nav_idx]}<br><span style='font-size:0.65em;color:#94A3B8;'>{_nav_idx+1}/{len(_nav_pgs)}</span></div>", unsafe_allow_html=True)
-    with _cr:
-        if st.button("›", key="nav_next", use_container_width=True, disabled=_nav_idx==len(_nav_pgs)-1):
-            st.session_state.pagina = _nav_pgs[_nav_idx+1]; st.rerun()
-    with _cm:
-        if st.button("📋", key="nav_menu", use_container_width=True):
-            st.session_state['_menu_open'] = not st.session_state['_menu_open']; st.rerun()
+    # TABS — navegação nativa
+    _tab_Home, _tab_Objetivos, _tab_Planejamento, _tab_MissaoDia, _tab_Projetos, _tab_Tempo, _tab_Habitos, _tab_Diario, _tab_Metas, _tab_Crise, _tab_Revisao, _tab_Relatorio, _tab_Conquistas, _tab_Decisoes = st.tabs(['🏠 Painel da Vida', '🎯 Objetivos Inteligent', '📅 Planejamento Intelig', '🚀 Missão do Dia', '📋 Organizador de Proje', '⏰ Organizador do Tempo', '🔥 Hábitos', '📖 Diário Inteligente', '🏆 Grandes Metas', '🚨 Modo Crise', '🌙 Revisão Noturna', '📈 Relatório Semanal', '🎖️ Sistema de Conquista', '❤️ Central de Decisões'])
 
-    if st.session_state['_menu_open']:
-        _d1 = st.columns(7)
-        if _d1[0].button("🏠", key="dk1_Home", help="Painel da Vida", use_container_width=True): st.session_state.pagina="Home"; st.rerun()
-        if _d1[1].button("🎯", key="dk1_Objetivos", help="Objetivos Inteligentes", use_container_width=True): st.session_state.pagina="Objetivos"; st.rerun()
-        if _d1[2].button("📅", key="dk1_Planejamento", help="Planejamento Inteligente", use_container_width=True): st.session_state.pagina="Planejamento"; st.rerun()
-        if _d1[3].button("🚀", key="dk1_MissaoDia", help="Missão do Dia", use_container_width=True): st.session_state.pagina="MissaoDia"; st.rerun()
-        if _d1[4].button("📋", key="dk1_Projetos", help="Organizador de Projetos", use_container_width=True): st.session_state.pagina="Projetos"; st.rerun()
-        if _d1[5].button("⏰", key="dk1_Tempo", help="Organizador do Tempo", use_container_width=True): st.session_state.pagina="Tempo"; st.rerun()
-        if _d1[6].button("🔥", key="dk1_Habitos", help="Hábitos", use_container_width=True): st.session_state.pagina="Habitos"; st.rerun()
-        _d2 = st.columns(7)
-        if _d2[0].button("📖", key="dk2_Diario", help="Diário Inteligente", use_container_width=True): st.session_state.pagina="Diario"; st.rerun()
-        if _d2[1].button("🏆", key="dk2_Metas", help="Grandes Metas", use_container_width=True): st.session_state.pagina="Metas"; st.rerun()
-        if _d2[2].button("🚨", key="dk2_Crise", help="Modo Crise", use_container_width=True): st.session_state.pagina="Crise"; st.rerun()
-        if _d2[3].button("🌙", key="dk2_Revisao", help="Revisão Noturna", use_container_width=True): st.session_state.pagina="Revisao"; st.rerun()
-        if _d2[4].button("📈", key="dk2_Relatorio", help="Relatório Semanal", use_container_width=True): st.session_state.pagina="Relatorio"; st.rerun()
-        if _d2[5].button("🎖️", key="dk2_Conquistas", help="Sistema de Conquistas", use_container_width=True): st.session_state.pagina="Conquistas"; st.rerun()
-        if _d2[6].button("❤️", key="dk2_Decisoes", help="Central de Decisões", use_container_width=True): st.session_state.pagina="Decisoes"; st.rerun()
-
-    st.markdown("<hr class='divider'>", unsafe_allow_html=True)
-
-    # ========================
-    # HOME — PAINEL DA VIDA
-    # ========================
-    if st.session_state.pagina == "Home":
-        col_u, col_r = st.columns([3, 1])
-        with col_u:
-            st.title(f"Olá, {st.session_state.usuario}! 🧠")
-            st.markdown("<span class='badge'>Gerente Pessoal Ativo</span>", unsafe_allow_html=True)
-        with col_r:
-            if st.button("🚪 Sair"):
-                for k in list(st.session_state.keys()):
-                    del st.session_state[k]
-                st.rerun()
-
-        if len(st.session_state.historico_planos) == 0:
-            st.markdown("""<div style="background:#FEF3C7;border:2px solid #F59E0B;border-radius:12px;
-            padding:12px 18px;margin-bottom:4px;color:#000;font-size:0.9em;font-weight:600;">
-            ⚠️ Seus dados não estão mais no servidor.
-            </div>""", unsafe_allow_html=True)
-            arq_home = st.file_uploader("Carregar meus dados salvos (.json):", type=["json"], key="upload_home")
-            if arq_home is not None:
-                try:
-                    dados_home = json.load(arq_home)
-                    carregar_json_sessao(dados_home)
-                    salvar_perfil_cache(st.session_state.usuario)
-                    st.success("✅ Dados recuperados!")
+    with _tab_Home:
+            col_u, col_r = st.columns([3, 1])
+            with col_u:
+                st.title(f"Olá, {st.session_state.usuario}! 🧠")
+                st.markdown("<span class='badge'>Gerente Pessoal Ativo</span>", unsafe_allow_html=True)
+            with col_r:
+                if st.button("🚪 Sair"):
+                    for k in list(st.session_state.keys()):
+                        del st.session_state[k]
                     st.rerun()
-                except Exception:
-                    st.error("Arquivo inválido.")
 
-        st.markdown("### 🏠 Painel da Vida")
-        st.markdown("Avalie de 0 a 10 cada área. Isso alimenta todos os planos que a IA cria para você.")
+            if len(st.session_state.historico_planos) == 0:
+                st.markdown("""<div style="background:#FEF3C7;border:2px solid #F59E0B;border-radius:12px;
+                padding:12px 18px;margin-bottom:4px;color:#000;font-size:0.9em;font-weight:600;">
+                ⚠️ Seus dados não estão mais no servidor.
+                </div>""", unsafe_allow_html=True)
+                arq_home = st.file_uploader("Carregar meus dados salvos (.json):", type=["json"], key="upload_home")
+                if arq_home is not None:
+                    try:
+                        dados_home = json.load(arq_home)
+                        carregar_json_sessao(dados_home)
+                        salvar_perfil_cache(st.session_state.usuario)
+                        st.success("✅ Dados recuperados!")
+                        st.rerun()
+                    except Exception:
+                        st.error("Arquivo inválido.")
 
-        col_a, col_b = st.columns(2)
-        for i, area in enumerate(AREAS_VIDA):
-            col = col_a if i % 2 == 0 else col_b
-            with col:
-                nota_atual = st.session_state.notas_areas_vida.get(area, 5)
-                cor = "#22C55E" if nota_atual >= 7 else ("#B45309" if nota_atual >= 4 else "#B91C1C")
-                st.markdown(f"""
-                <div class="area-vida-box">
-                    <div class="area-vida-header">
-                        <span>{EMOJI_AREA[area]} {area}</span>
-                        <span class="area-vida-nota" style="color:{cor};">{nota_atual}/10</span>
+            st.markdown("### 🏠 Painel da Vida")
+            st.markdown("Avalie de 0 a 10 cada área. Isso alimenta todos os planos que a IA cria para você.")
+
+            col_a, col_b = st.columns(2)
+            for i, area in enumerate(AREAS_VIDA):
+                col = col_a if i % 2 == 0 else col_b
+                with col:
+                    nota_atual = st.session_state.notas_areas_vida.get(area, 5)
+                    cor = "#22C55E" if nota_atual >= 7 else ("#B45309" if nota_atual >= 4 else "#B91C1C")
+                    st.markdown(f"""
+                    <div class="area-vida-box">
+                        <div class="area-vida-header">
+                            <span>{EMOJI_AREA[area]} {area}</span>
+                            <span class="area-vida-nota" style="color:{cor};">{nota_atual}/10</span>
+                        </div>
+                        <div class="barra-bg"><div class="barra-fill" style="width:{nota_atual*10}%;background:{cor};"></div></div>
                     </div>
-                    <div class="barra-bg"><div class="barra-fill" style="width:{nota_atual*10}%;background:{cor};"></div></div>
-                </div>
-                """, unsafe_allow_html=True)
-                nova_nota = st.slider(f"Ajustar {area}", 0, 10, nota_atual, key=f"slider_{area}", label_visibility="collapsed")
-                st.session_state.notas_areas_vida[area] = nova_nota
+                    """, unsafe_allow_html=True)
+                    nova_nota = st.slider(f"Ajustar {area}", 0, 10, nota_atual, key=f"slider_{area}", label_visibility="collapsed")
+                    st.session_state.notas_areas_vida[area] = nova_nota
 
-        media_geral = round(sum(st.session_state.notas_areas_vida.values()) / len(AREAS_VIDA), 1)
-        area_mais_fraca = min(st.session_state.notas_areas_vida, key=st.session_state.notas_areas_vida.get)
+            media_geral = round(sum(st.session_state.notas_areas_vida.values()) / len(AREAS_VIDA), 1)
+            area_mais_fraca = min(st.session_state.notas_areas_vida, key=st.session_state.notas_areas_vida.get)
 
-        cor_media = "#22C55E" if media_geral >= 7 else ("#B45309" if media_geral >= 4 else "#B91C1C")
-        st.markdown(f"""
-        <div class="card" style="text-align:center;">
-            <div style="font-size:0.85em;color:#555;">SUA MÉDIA GERAL DE VIDA</div>
-            <div style="font-size:2.2em;font-weight:700;color:{cor_media};font-family:'Playfair Display',serif;">{media_geral}/10</div>
-            <div style="font-size:0.9em;color:#555;margin-top:4px;">🎯 Comece por: <strong>{EMOJI_AREA[area_mais_fraca]} {area_mais_fraca}</strong> — é sua área mais frágil agora</div>
-        </div>
-        """, unsafe_allow_html=True)
-
-        if st.button("🎯 CRIAR PLANO PARA MELHORAR ESSA ÁREA", key="btn_plano_area_fraca", use_container_width=True):
-            st.session_state.pagina = "Objetivos"
-            st.session_state['area_foco_objetivo'] = area_mais_fraca
-            st.rerun()
-
-
-        c1, c2, c3, c4 = st.columns(4)
-        c1.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.historico_planos)}</div><div>Planos criados</div></div>", unsafe_allow_html=True)
-        c2.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.habitos_ativos)}</div><div>Hábitos ativos</div></div>", unsafe_allow_html=True)
-        c3.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.projetos_ativos)}</div><div>Projetos ativos</div></div>", unsafe_allow_html=True)
-        c4.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.conquistas_desbloqueadas)}</div><div>Conquistas</div></div>", unsafe_allow_html=True)
-
-        st.markdown("<div class='card'>💡 <em>'Você não precisa ser perfeito em todas as áreas. Precisa saber qual delas merece sua atenção agora.'</em></div>", unsafe_allow_html=True)
-
-        st.markdown("### 🗺️ O que cada painel faz")
-        guia = {
-            "🎯 Objetivos":      "Transforme um objetivo grande em metas anuais, mensais, semanais e missão diária",
-            "📅 Planejamento":   "Organiza seu dia automaticamente, prioriza tarefas e evita sobrecarga",
-            "🚀 Missão do Dia":  "Gera sua missão personalizada para hoje, todos os dias",
-            "📋 Projetos":       "Divide qualquer projeto grande (abrir empresa, casar, faculdade) em etapas pequenas",
-            "⏰ Tempo":          "Analisa onde você perde tempo e o que pode eliminar ou delegar",
-            "🔥 Hábitos":        "Cria e acompanha hábitos novos com lembretes e progresso",
-            "📖 Diário":         "Reflexão guiada no fim do dia — o que deu certo, o que melhorar",
-            "🏆 Grandes Metas":  "Acompanha metas de longo prazo — casa, carro, faculdade, aposentadoria",
-            "🚨 Modo Crise":     "Quando a vida sai do controle, reorganiza toda a rotina com você",
-            "🌙 Revisão Noturna":"Antes de dormir, revisa o que foi cumprido e ajusta amanhã",
-            "📈 Relatório":      "Todo domingo, mostra sua evolução da semana",
-            "🎖️ Conquistas":     "Acompanhe as marcas que você já desbloqueou",
-            "❤️ Decisões":       "Tire dúvidas importantes — mudar de emprego, comprar algo, fazer um curso",
-        }
-        for aba, desc in guia.items():
-            st.markdown(f"**{aba}** — {desc}")
-
-        if st.session_state.historico_planos:
-            st.markdown("### 🕐 Últimos Planos")
-            for item in reversed(st.session_state.historico_planos[-4:]):
-                st.markdown(
-                    f"<div class='hist-item'><span class='badge'>{item['tipo']}</span> "
-                    f"<small style='color:#888'>{item['data']}</small><br>"
-                    f"<small>{item['titulo'][:80]}</small></div>", unsafe_allow_html=True)
-
-    # ========================
-    # OBJETIVOS INTELIGENTES
-    # ========================
-    elif st.session_state.pagina == "Objetivos":
-        st.header("🎯 Objetivos Inteligentes")
-        st.markdown("Diga o que você quer alcançar. A IA transforma em um plano com etapas anuais, mensais, semanais e diárias.")
-
-        col1, col2 = st.columns(2)
-        with col1:
-            objetivo = st.text_area("💭 O que você quer alcançar?", height=100,
-                value=f"Quero melhorar minha área de {st.session_state.get('area_foco_objetivo','')}" if st.session_state.get('area_foco_objetivo') else "",
-                placeholder="ex: Quero comprar uma casa, Quero emagrecer 15kg, Quero abrir meu negócio...")
-            prazo = st.selectbox("📅 Prazo desejado:", ["3 meses", "6 meses", "1 ano", "2 anos", "5 anos"])
-        with col2:
-            contexto_obj = st.text_area("📋 Contexto atual:", height=100,
-                placeholder="ex: Tenho R$2.000/mês de renda livre, trabalho CLT, moro de aluguel...")
-            tempo_disp = st.selectbox("⏰ Tempo disponível por dia para isso:", ["15-30 min", "30min-1h", "1-2h", "2h+"])
-
-        if st.button("🎯 CRIAR MEU PLANO COMPLETO"):
-            if objetivo.strip():
-                with st.spinner("Transformando seu objetivo em um plano..."):
-                    prompt = (
-                        f"Transforme este objetivo em um plano estruturado completo.\n"
-                        f"Objetivo: {objetivo}. Prazo: {prazo}. Contexto: {contexto_obj or 'não informado'}.\n"
-                        f"Tempo disponível por dia: {tempo_disp}.\n\n"
-                        f"FORMATO:\n\n"
-                        f"🎯 PLANO: {objetivo.upper()}\n"
-                        f"Prazo: {prazo}\n\n"
-                        f"📅 OBJETIVO ANUAL:\n[o que precisa estar pronto em 12 meses, ou no prazo total se menor]\n\n"
-                        f"📆 OBJETIVOS MENSAIS:\n[divida em marcos mensais — quantos meses fizerem sentido no prazo]\n\n"
-                        f"📋 OBJETIVOS SEMANAIS (primeiras 4 semanas):\n[ações semanais concretas]\n\n"
-                        f"☀️ MISSÃO DIÁRIA (o que fazer hoje):\n[3-5 ações pequenas e imediatas, considerando {tempo_disp} disponível]\n\n"
-                        f"⚠️ MAIOR RISCO DE FALHAR NESSE PLANO:\n[seja honesto sobre o que pode travar essa pessoa]\n\n"
-                        f"✅ COMO MEDIR PROGRESSO:\n[indicador simples para acompanhar]"
-                    )
-                    res = vida_ia(prompt)
-                    salvar_plano("Objetivo", objetivo, res)
-                    st.session_state['objetivo_temp'] = res
-                    app_sugerido = detectar_app_recomendado(objetivo)
-                    if app_sugerido:
-                        st.session_state['app_sugerido_objetivo'] = app_sugerido
-            else:
-                st.warning("Descreva seu objetivo.")
-
-        if st.session_state.get('objetivo_temp'):
-            st.markdown(f"<div class='card'>{st.session_state['objetivo_temp']}</div>", unsafe_allow_html=True)
-            if st.session_state.get('app_sugerido_objetivo'):
-                renderizar_encaminhamento(st.session_state['app_sugerido_objetivo'])
-
-            col_dl, col_sv = st.columns(2)
-            with col_dl:
-                st.download_button("📋 Baixar plano (.txt)", data=st.session_state['objetivo_temp'],
-                    file_name="objetivo.txt", mime="text/plain", use_container_width=True)
-            with col_sv:
-                if st.button("❤️ Salvar plano", use_container_width=True):
-                    st.session_state.planos_salvos.append({
-                        'tipo': 'Objetivo', 'titulo': objetivo if 'objetivo' in dir() else '',
-                        'conteudo': st.session_state['objetivo_temp'],
-                        'data': datetime.now().strftime('%d/%m %H:%M'),
-                    })
-                    st.success("❤️ Salvo!")
-
-    # ========================
-    # PLANEJAMENTO INTELIGENTE
-    # ========================
-    elif st.session_state.pagina == "Planejamento":
-        st.header("📅 Planejamento Inteligente")
-        st.markdown("Organize seu dia — a IA prioriza e evita sobrecarga.")
-
-        tarefas_dia = st.text_area("📝 Liste suas tarefas de hoje (uma por linha):", height=150,
-            placeholder="Responder e-mails do trabalho\nLevar filho ao médico\nEstudar inglês 30min\nPagar contas\nTreinar...")
-        col1, col2 = st.columns(2)
-        with col1:
-            horas_disp_plan = st.selectbox("⏰ Horas disponíveis hoje:", ["2 horas","4 horas","6 horas","8 horas","10+ horas"])
-        with col2:
-            energia_hoje = st.select_slider("🔋 Sua energia hoje:", options=["Muito baixa","Baixa","Normal","Alta","Muito alta"], value="Normal")
-
-        if st.button("📅 ORGANIZAR MEU DIA"):
-            if tarefas_dia.strip():
-                with st.spinner("Organizando seu dia..."):
-                    prompt = (
-                        f"Organize este dia de forma inteligente.\n"
-                        f"Tarefas: {tarefas_dia}\n"
-                        f"Horas disponíveis: {horas_disp_plan}. Energia hoje: {energia_hoje}.\n\n"
-                        f"FORMATO:\n\n"
-                        f"📅 SEU DIA ORGANIZADO\n\n"
-                        f"🔴 PRIORIDADE MÁXIMA (faça primeiro):\n[tarefas com justificativa]\n\n"
-                        f"🟡 IMPORTANTE (faça hoje, mas não primeiro):\n[tarefas]\n\n"
-                        f"🟢 PODE ESPERAR (se sobrar tempo):\n[tarefas]\n\n"
-                        f"⏰ CRONOGRAMA SUGERIDO:\n[horário aproximado para cada bloco, considerando {horas_disp_plan} e energia {energia_hoje}]\n\n"
-                        f"⚠️ SINAL DE SOBRECARGA:\n[se a lista for grande demais para o tempo disponível, avise isso claramente e sugira o que cortar]"
-                    )
-                    res = vida_ia(prompt)
-                    salvar_plano("Planejamento", "Organização do dia", res)
-                    st.session_state['plan_temp'] = res
-            else:
-                st.warning("Liste suas tarefas.")
-
-        if st.session_state.get('plan_temp'):
-            st.markdown(f"<div class='card-purple'>{st.session_state['plan_temp']}</div>", unsafe_allow_html=True)
-            st.download_button("📋 Baixar (.txt)", data=st.session_state['plan_temp'], file_name="planejamento_dia.txt", mime="text/plain")
-
-    # ========================
-    # MISSÃO DO DIA
-    # ========================
-    elif st.session_state.pagina == "MissaoDia":
-        st.header("🚀 Missão do Dia")
-        hoje = datetime.now().strftime('%d/%m/%Y')
-
-        if st.session_state.data_ultima_missao != hoje or not st.session_state.missoes_hoje:
-            st.markdown("Gere sua missão personalizada para hoje.")
-            foco_missao = st.text_input("🎯 Algo específico em foco hoje? (opcional):", placeholder="ex: tenho uma reunião importante, preciso estudar para a prova...")
-
-            if st.button("🚀 GERAR MINHA MISSÃO DE HOJE"):
-                with st.spinner("Montando sua missão..."):
-                    notas_txt = ", ".join([f"{a} ({n}/10)" for a, n in st.session_state.notas_areas_vida.items() if n < 6])
-                    prompt = (
-                        f"Gere a missão do dia para {st.session_state.usuario}.\n"
-                        f"Áreas que precisam de atenção (nota baixa): {notas_txt or 'nenhuma área crítica'}.\n"
-                        f"Foco específico de hoje: {foco_missao or 'nenhum específico'}.\n"
-                        f"Hábitos ativos: {', '.join(st.session_state.habitos_ativos) if st.session_state.habitos_ativos else 'nenhum cadastrado'}.\n\n"
-                        f"Gere de 4 a 6 itens de missão para HOJE — pequenos, concretos e realizáveis.\n"
-                        f"Misture: 1 item da área mais fraca, 1 hábito ativo (se houver), 1 item do foco específico (se houver), e itens gerais de produtividade/bem-estar.\n\n"
-                        f"FORMATO — responda APENAS com a lista, uma ação por linha, sem numeração, começando com verbo no infinitivo:\n"
-                        f"Exemplo de formato esperado:\nFinalizar o orçamento mensal\nCaminhar 30 minutos\nEstudar inglês por 20 minutos\nLigar para o cliente pendente"
-                    )
-                    res = vida_ia(prompt)
-                    itens = [linha.strip() for linha in res.split('\n') if linha.strip() and len(linha.strip()) > 5][:6]
-                    st.session_state.missoes_hoje = itens
-                    st.session_state.missoes_concluidas_hoje_temp = []
-                    st.session_state.data_ultima_missao = hoje
-                    salvar_plano("Missão Diária", hoje, res)
-                    st.rerun()
-        else:
-            st.markdown(f"#### 📅 Missão de hoje — {hoje}")
-            concluidas_hoje = st.session_state.get('missoes_concluidas_hoje_temp', [])
-
-            for i, item in enumerate(st.session_state.missoes_hoje):
-                feito = i in concluidas_hoje
-                col_check, col_texto = st.columns([1, 9])
-                with col_check:
-                    marcado = st.checkbox("", value=feito, key=f"missao_check_{i}_{hoje}")
-                with col_texto:
-                    estilo = "text-decoration:line-through;opacity:0.5;" if marcado else ""
-                    st.markdown(f"<div class='missao-item' style='{estilo}'>{'✅' if marcado else '⬜'} {item}</div>", unsafe_allow_html=True)
-
-                if marcado and i not in concluidas_hoje:
-                    concluidas_hoje.append(i)
-                elif not marcado and i in concluidas_hoje:
-                    concluidas_hoje.remove(i)
-
-            st.session_state.missoes_concluidas_hoje_temp = concluidas_hoje
-            pct = round(len(concluidas_hoje) / len(st.session_state.missoes_hoje) * 100) if st.session_state.missoes_hoje else 0
-
+            cor_media = "#22C55E" if media_geral >= 7 else ("#B45309" if media_geral >= 4 else "#B91C1C")
             st.markdown(f"""
-            <div class="missao-dia-box">
-                <div style="text-align:center;font-size:1.3em;font-weight:700;">{pct}% concluído hoje</div>
-                <div class="barra-bg"><div class="barra-fill" style="width:{pct}%;background:#6366F1;"></div></div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:0.85em;color:#555;">SUA MÉDIA GERAL DE VIDA</div>
+                <div style="font-size:2.2em;font-weight:700;color:{cor_media};font-family:'Playfair Display',serif;">{media_geral}/10</div>
+                <div style="font-size:0.9em;color:#555;margin-top:4px;">🎯 Comece por: <strong>{EMOJI_AREA[area_mais_fraca]} {area_mais_fraca}</strong> — é sua área mais frágil agora</div>
             </div>
             """, unsafe_allow_html=True)
 
-            if pct == 100 and hoje not in st.session_state.missoes_concluidas_hoje:
-                st.session_state.missoes_concluidas_hoje.append(hoje)
-                st.success("🎉 Missão do dia 100% concluída! Isso conta para suas conquistas semanais.")
-                for nova in verificar_conquistas():
-                    st.markdown(f"<div class='toast-conquista'>🎉 <strong>Nova conquista!</strong><br>{nova['emoji']} {nova['nome']}</div>", unsafe_allow_html=True)
-
-            if st.button("🔄 Gerar nova missão (substitui a de hoje)"):
-                st.session_state.missoes_hoje = []
+            if st.button("🎯 CRIAR PLANO PARA MELHORAR ESSA ÁREA", key="btn_plano_area_fraca", use_container_width=True):
+                st.session_state.pagina = "Objetivos"
+                st.session_state['area_foco_objetivo'] = area_mais_fraca
                 st.rerun()
 
-    # ========================
-    # ORGANIZADOR DE PROJETOS
-    # ========================
-    elif st.session_state.pagina == "Projetos":
-        st.header("📋 Organizador de Projetos")
-        st.markdown("Qualquer projeto grande — divida em etapas pequenas e gerenciáveis.")
 
-        col1, col2 = st.columns(2)
-        with col1:
-            nome_projeto = st.text_input("📋 Nome do projeto:", placeholder="ex: Abrir minha empresa, Reformar a casa, Casar...")
-            tipo_projeto = st.selectbox("📂 Tipo:", ["Abrir empresa","Reformar casa","Casamento","Viagem","Construção","Faculdade","Concurso","Empreender","Mudança de cidade","Outro"])
-        with col2:
-            prazo_projeto = st.text_input("📅 Prazo desejado:", placeholder="ex: 6 meses, até dezembro...", key="prazo_projeto_input")
-            orcamento_projeto = st.text_input("💰 Orçamento disponível (opcional):", placeholder="ex: R$10.000, ainda não defini...")
+            c1, c2, c3, c4 = st.columns(4)
+            c1.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.historico_planos)}</div><div>Planos criados</div></div>", unsafe_allow_html=True)
+            c2.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.habitos_ativos)}</div><div>Hábitos ativos</div></div>", unsafe_allow_html=True)
+            c3.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.projetos_ativos)}</div><div>Projetos ativos</div></div>", unsafe_allow_html=True)
+            c4.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(st.session_state.conquistas_desbloqueadas)}</div><div>Conquistas</div></div>", unsafe_allow_html=True)
 
-        detalhes_projeto = st.text_area("📝 Detalhes do projeto:", height=100,
-            placeholder="ex: Quero abrir uma loja de roupas femininas no bairro onde moro...")
+            st.markdown("<div class='card'>💡 <em>'Você não precisa ser perfeito em todas as áreas. Precisa saber qual delas merece sua atenção agora.'</em></div>", unsafe_allow_html=True)
 
-        if st.button("📋 DIVIDIR PROJETO EM ETAPAS"):
-            if nome_projeto.strip():
-                with st.spinner("Organizando seu projeto..."):
-                    prompt = (
-                        f"Divida este projeto em etapas pequenas e gerenciáveis.\n"
-                        f"Projeto: {nome_projeto}. Tipo: {tipo_projeto}. Prazo: {prazo_projeto or 'não definido'}.\n"
-                        f"Orçamento: {orcamento_projeto or 'não definido'}. Detalhes: {detalhes_projeto or 'não informado'}.\n\n"
-                        f"FORMATO:\n\n"
-                        f"📋 PROJETO: {nome_projeto.upper()}\n\n"
-                        f"🗺️ FASES DO PROJETO:\n\n"
-                        f"FASE 1 — [nome da fase]:\n[etapas dessa fase, cada uma com prazo estimado]\n\n"
-                        f"FASE 2 — [nome da fase]:\n[etapas]\n\n"
-                        f"FASE 3 — [nome da fase]:\n[etapas]\n\n"
-                        f"[continue com quantas fases fizerem sentido]\n\n"
-                        f"💰 ESTIMATIVA DE CUSTOS POR FASE:\n[se houver orçamento envolvido]\n\n"
-                        f"⚠️ MAIORES RISCOS DESSE TIPO DE PROJETO:\n[riscos comuns e como mitigar]\n\n"
-                        f"✅ PRIMEIRA AÇÃO CONCRETA (comece hoje):\n[1 ação imediata]"
-                    )
-                    res = vida_ia(prompt)
-                    salvar_plano("Projeto", nome_projeto, res)
-                    if nome_projeto not in st.session_state.projetos_ativos:
-                        st.session_state.projetos_ativos.append(nome_projeto)
-                    st.session_state['projeto_temp'] = res
+            st.markdown("### 🗺️ O que cada painel faz")
+            guia = {
+                "🎯 Objetivos":      "Transforme um objetivo grande em metas anuais, mensais, semanais e missão diária",
+                "📅 Planejamento":   "Organiza seu dia automaticamente, prioriza tarefas e evita sobrecarga",
+                "🚀 Missão do Dia":  "Gera sua missão personalizada para hoje, todos os dias",
+                "📋 Projetos":       "Divide qualquer projeto grande (abrir empresa, casar, faculdade) em etapas pequenas",
+                "⏰ Tempo":          "Analisa onde você perde tempo e o que pode eliminar ou delegar",
+                "🔥 Hábitos":        "Cria e acompanha hábitos novos com lembretes e progresso",
+                "📖 Diário":         "Reflexão guiada no fim do dia — o que deu certo, o que melhorar",
+                "🏆 Grandes Metas":  "Acompanha metas de longo prazo — casa, carro, faculdade, aposentadoria",
+                "🚨 Modo Crise":     "Quando a vida sai do controle, reorganiza toda a rotina com você",
+                "🌙 Revisão Noturna":"Antes de dormir, revisa o que foi cumprido e ajusta amanhã",
+                "📈 Relatório":      "Todo domingo, mostra sua evolução da semana",
+                "🎖️ Conquistas":     "Acompanhe as marcas que você já desbloqueou",
+                "❤️ Decisões":       "Tire dúvidas importantes — mudar de emprego, comprar algo, fazer um curso",
+            }
+            for aba, desc in guia.items():
+                st.markdown(f"**{aba}** — {desc}")
+
+            if st.session_state.historico_planos:
+                st.markdown("### 🕐 Últimos Planos")
+                for item in reversed(st.session_state.historico_planos[-4:]):
+                    st.markdown(
+                        f"<div class='hist-item'><span class='badge'>{item['tipo']}</span> "
+                        f"<small style='color:#888'>{item['data']}</small><br>"
+                        f"<small>{item['titulo'][:80]}</small></div>", unsafe_allow_html=True)
+
+        # ========================
+        # OBJETIVOS INTELIGENTES
+        # ========================
+
+    with _tab_Objetivos:
+            st.header("🎯 Objetivos Inteligentes")
+            st.markdown("Diga o que você quer alcançar. A IA transforma em um plano com etapas anuais, mensais, semanais e diárias.")
+
+            col1, col2 = st.columns(2)
+            with col1:
+                objetivo = st.text_area("💭 O que você quer alcançar?", height=100,
+                    value=f"Quero melhorar minha área de {st.session_state.get('area_foco_objetivo','')}" if st.session_state.get('area_foco_objetivo') else "",
+                    placeholder="ex: Quero comprar uma casa, Quero emagrecer 15kg, Quero abrir meu negócio...")
+                prazo = st.selectbox("📅 Prazo desejado:", ["3 meses", "6 meses", "1 ano", "2 anos", "5 anos"])
+            with col2:
+                contexto_obj = st.text_area("📋 Contexto atual:", height=100,
+                    placeholder="ex: Tenho R$2.000/mês de renda livre, trabalho CLT, moro de aluguel...")
+                tempo_disp = st.selectbox("⏰ Tempo disponível por dia para isso:", ["15-30 min", "30min-1h", "1-2h", "2h+"])
+
+            if st.button("🎯 CRIAR MEU PLANO COMPLETO"):
+                if objetivo.strip():
+                    with st.spinner("Transformando seu objetivo em um plano..."):
+                        prompt = (
+                            f"Transforme este objetivo em um plano estruturado completo.\n"
+                            f"Objetivo: {objetivo}. Prazo: {prazo}. Contexto: {contexto_obj or 'não informado'}.\n"
+                            f"Tempo disponível por dia: {tempo_disp}.\n\n"
+                            f"FORMATO:\n\n"
+                            f"🎯 PLANO: {objetivo.upper()}\n"
+                            f"Prazo: {prazo}\n\n"
+                            f"📅 OBJETIVO ANUAL:\n[o que precisa estar pronto em 12 meses, ou no prazo total se menor]\n\n"
+                            f"📆 OBJETIVOS MENSAIS:\n[divida em marcos mensais — quantos meses fizerem sentido no prazo]\n\n"
+                            f"📋 OBJETIVOS SEMANAIS (primeiras 4 semanas):\n[ações semanais concretas]\n\n"
+                            f"☀️ MISSÃO DIÁRIA (o que fazer hoje):\n[3-5 ações pequenas e imediatas, considerando {tempo_disp} disponível]\n\n"
+                            f"⚠️ MAIOR RISCO DE FALHAR NESSE PLANO:\n[seja honesto sobre o que pode travar essa pessoa]\n\n"
+                            f"✅ COMO MEDIR PROGRESSO:\n[indicador simples para acompanhar]"
+                        )
+                        res = vida_ia(prompt)
+                        salvar_plano("Objetivo", objetivo, res)
+                        st.session_state['objetivo_temp'] = res
+                        app_sugerido = detectar_app_recomendado(objetivo)
+                        if app_sugerido:
+                            st.session_state['app_sugerido_objetivo'] = app_sugerido
+                else:
+                    st.warning("Descreva seu objetivo.")
+
+            if st.session_state.get('objetivo_temp'):
+                st.markdown(f"<div class='card'>{st.session_state['objetivo_temp']}</div>", unsafe_allow_html=True)
+                if st.session_state.get('app_sugerido_objetivo'):
+                    renderizar_encaminhamento(st.session_state['app_sugerido_objetivo'])
+
+                col_dl, col_sv = st.columns(2)
+                with col_dl:
+                    st.download_button("📋 Baixar plano (.txt)", data=st.session_state['objetivo_temp'],
+                        file_name="objetivo.txt", mime="text/plain", use_container_width=True)
+                with col_sv:
+                    if st.button("❤️ Salvar plano", use_container_width=True):
+                        st.session_state.planos_salvos.append({
+                            'tipo': 'Objetivo', 'titulo': objetivo if 'objetivo' in dir() else '',
+                            'conteudo': st.session_state['objetivo_temp'],
+                            'data': datetime.now().strftime('%d/%m %H:%M'),
+                        })
+                        st.success("❤️ Salvo!")
+
+        # ========================
+        # PLANEJAMENTO INTELIGENTE
+        # ========================
+
+    with _tab_Planejamento:
+            st.header("📅 Planejamento Inteligente")
+            st.markdown("Organize seu dia — a IA prioriza e evita sobrecarga.")
+
+            tarefas_dia = st.text_area("📝 Liste suas tarefas de hoje (uma por linha):", height=150,
+                placeholder="Responder e-mails do trabalho\nLevar filho ao médico\nEstudar inglês 30min\nPagar contas\nTreinar...")
+            col1, col2 = st.columns(2)
+            with col1:
+                horas_disp_plan = st.selectbox("⏰ Horas disponíveis hoje:", ["2 horas","4 horas","6 horas","8 horas","10+ horas"])
+            with col2:
+                energia_hoje = st.select_slider("🔋 Sua energia hoje:", options=["Muito baixa","Baixa","Normal","Alta","Muito alta"], value="Normal")
+
+            if st.button("📅 ORGANIZAR MEU DIA"):
+                if tarefas_dia.strip():
+                    with st.spinner("Organizando seu dia..."):
+                        prompt = (
+                            f"Organize este dia de forma inteligente.\n"
+                            f"Tarefas: {tarefas_dia}\n"
+                            f"Horas disponíveis: {horas_disp_plan}. Energia hoje: {energia_hoje}.\n\n"
+                            f"FORMATO:\n\n"
+                            f"📅 SEU DIA ORGANIZADO\n\n"
+                            f"🔴 PRIORIDADE MÁXIMA (faça primeiro):\n[tarefas com justificativa]\n\n"
+                            f"🟡 IMPORTANTE (faça hoje, mas não primeiro):\n[tarefas]\n\n"
+                            f"🟢 PODE ESPERAR (se sobrar tempo):\n[tarefas]\n\n"
+                            f"⏰ CRONOGRAMA SUGERIDO:\n[horário aproximado para cada bloco, considerando {horas_disp_plan} e energia {energia_hoje}]\n\n"
+                            f"⚠️ SINAL DE SOBRECARGA:\n[se a lista for grande demais para o tempo disponível, avise isso claramente e sugira o que cortar]"
+                        )
+                        res = vida_ia(prompt)
+                        salvar_plano("Planejamento", "Organização do dia", res)
+                        st.session_state['plan_temp'] = res
+                else:
+                    st.warning("Liste suas tarefas.")
+
+            if st.session_state.get('plan_temp'):
+                st.markdown(f"<div class='card-purple'>{st.session_state['plan_temp']}</div>", unsafe_allow_html=True)
+                st.download_button("📋 Baixar (.txt)", data=st.session_state['plan_temp'], file_name="planejamento_dia.txt", mime="text/plain")
+
+        # ========================
+        # MISSÃO DO DIA
+        # ========================
+
+    with _tab_MissaoDia:
+            st.header("🚀 Missão do Dia")
+            hoje = datetime.now().strftime('%d/%m/%Y')
+
+            if st.session_state.data_ultima_missao != hoje or not st.session_state.missoes_hoje:
+                st.markdown("Gere sua missão personalizada para hoje.")
+                foco_missao = st.text_input("🎯 Algo específico em foco hoje? (opcional):", placeholder="ex: tenho uma reunião importante, preciso estudar para a prova...")
+
+                if st.button("🚀 GERAR MINHA MISSÃO DE HOJE"):
+                    with st.spinner("Montando sua missão..."):
+                        notas_txt = ", ".join([f"{a} ({n}/10)" for a, n in st.session_state.notas_areas_vida.items() if n < 6])
+                        prompt = (
+                            f"Gere a missão do dia para {st.session_state.usuario}.\n"
+                            f"Áreas que precisam de atenção (nota baixa): {notas_txt or 'nenhuma área crítica'}.\n"
+                            f"Foco específico de hoje: {foco_missao or 'nenhum específico'}.\n"
+                            f"Hábitos ativos: {', '.join(st.session_state.habitos_ativos) if st.session_state.habitos_ativos else 'nenhum cadastrado'}.\n\n"
+                            f"Gere de 4 a 6 itens de missão para HOJE — pequenos, concretos e realizáveis.\n"
+                            f"Misture: 1 item da área mais fraca, 1 hábito ativo (se houver), 1 item do foco específico (se houver), e itens gerais de produtividade/bem-estar.\n\n"
+                            f"FORMATO — responda APENAS com a lista, uma ação por linha, sem numeração, começando com verbo no infinitivo:\n"
+                            f"Exemplo de formato esperado:\nFinalizar o orçamento mensal\nCaminhar 30 minutos\nEstudar inglês por 20 minutos\nLigar para o cliente pendente"
+                        )
+                        res = vida_ia(prompt)
+                        itens = [linha.strip() for linha in res.split('\n') if linha.strip() and len(linha.strip()) > 5][:6]
+                        st.session_state.missoes_hoje = itens
+                        st.session_state.missoes_concluidas_hoje_temp = []
+                        st.session_state.data_ultima_missao = hoje
+                        salvar_plano("Missão Diária", hoje, res)
+                        st.rerun()
+            else:
+                st.markdown(f"#### 📅 Missão de hoje — {hoje}")
+                concluidas_hoje = st.session_state.get('missoes_concluidas_hoje_temp', [])
+
+                for i, item in enumerate(st.session_state.missoes_hoje):
+                    feito = i in concluidas_hoje
+                    col_check, col_texto = st.columns([1, 9])
+                    with col_check:
+                        marcado = st.checkbox("", value=feito, key=f"missao_check_{i}_{hoje}")
+                    with col_texto:
+                        estilo = "text-decoration:line-through;opacity:0.5;" if marcado else ""
+                        st.markdown(f"<div class='missao-item' style='{estilo}'>{'✅' if marcado else '⬜'} {item}</div>", unsafe_allow_html=True)
+
+                    if marcado and i not in concluidas_hoje:
+                        concluidas_hoje.append(i)
+                    elif not marcado and i in concluidas_hoje:
+                        concluidas_hoje.remove(i)
+
+                st.session_state.missoes_concluidas_hoje_temp = concluidas_hoje
+                pct = round(len(concluidas_hoje) / len(st.session_state.missoes_hoje) * 100) if st.session_state.missoes_hoje else 0
+
+                st.markdown(f"""
+                <div class="missao-dia-box">
+                    <div style="text-align:center;font-size:1.3em;font-weight:700;">{pct}% concluído hoje</div>
+                    <div class="barra-bg"><div class="barra-fill" style="width:{pct}%;background:#6366F1;"></div></div>
+                </div>
+                """, unsafe_allow_html=True)
+
+                if pct == 100 and hoje not in st.session_state.missoes_concluidas_hoje:
+                    st.session_state.missoes_concluidas_hoje.append(hoje)
+                    st.success("🎉 Missão do dia 100% concluída! Isso conta para suas conquistas semanais.")
                     for nova in verificar_conquistas():
-                        st.session_state.setdefault('toasts_pendentes', []).append(nova)
-            else:
-                st.warning("Informe o nome do projeto.")
+                        st.markdown(f"<div class='toast-conquista'>🎉 <strong>Nova conquista!</strong><br>{nova['emoji']} {nova['nome']}</div>", unsafe_allow_html=True)
 
-        if st.session_state.get('projeto_temp'):
-            st.markdown(f"<div class='card-orange'>{st.session_state['projeto_temp']}</div>", unsafe_allow_html=True)
-            for toast in st.session_state.pop('toasts_pendentes', []):
-                st.markdown(f"<div class='toast-conquista'>🎉 <strong>Nova conquista!</strong><br>{toast['emoji']} {toast['nome']}</div>", unsafe_allow_html=True)
-
-            col_dl, col_sv = st.columns(2)
-            with col_dl:
-                st.download_button("📋 Baixar (.txt)", data=st.session_state['projeto_temp'],
-                    file_name=f"projeto_{nome_projeto.replace(' ','_') if 'nome_projeto' in dir() else ''}.txt",
-                    mime="text/plain", use_container_width=True)
-            with col_sv:
-                if st.button("❤️ Salvar", key="sv_proj", use_container_width=True):
-                    st.session_state.planos_salvos.append({
-                        'tipo': 'Projeto', 'titulo': nome_projeto if 'nome_projeto' in dir() else '',
-                        'conteudo': st.session_state['projeto_temp'],
-                        'data': datetime.now().strftime('%d/%m %H:%M'),
-                    })
-                    st.success("❤️ Salvo!")
-
-        if st.session_state.projetos_ativos:
-            st.markdown("<hr class='divider'>", unsafe_allow_html=True)
-            st.markdown("### 📂 Seus projetos ativos")
-            for p in st.session_state.projetos_ativos:
-                st.markdown(f"<span class='badge'>📋 {p}</span>", unsafe_allow_html=True)
-
-    # ========================
-    # ORGANIZADOR DO TEMPO
-    # ========================
-    elif st.session_state.pagina == "Tempo":
-        st.header("⏰ Organizador do Tempo")
-        st.markdown("Analise onde seu tempo está indo e o que pode mudar.")
-
-        rotina_atual = st.text_area("📝 Descreva sua rotina típica de um dia:", height=150,
-            placeholder="ex: Acordo 7h, trabalho das 8h às 18h, chego em casa e fico no celular até dormir às 23h...")
-
-        if st.button("⏰ ANALISAR MEU TEMPO"):
-            if rotina_atual.strip():
-                with st.spinner("Analisando sua rotina..."):
-                    prompt = (
-                        f"Analise esta rotina e identifique onde o tempo está sendo desperdiçado.\n"
-                        f"Rotina: {rotina_atual}\n\n"
-                        f"FORMATO:\n\n"
-                        f"⏰ ANÁLISE DO SEU TEMPO\n\n"
-                        f"📊 MAPA DO SEU DIA:\n[resumo das horas em cada tipo de atividade]\n\n"
-                        f"🕳️ ONDE VOCÊ ESTÁ PERDENDO TEMPO:\n[identifique especificamente, com base no que foi descrito]\n\n"
-                        f"⏱️ TEMPO LIVRE REAL DISPONÍVEL:\n[estimativa de quanto tempo de qualidade sobra por dia]\n\n"
-                        f"🗑️ O QUE PODE SER ELIMINADO:\n[atividades de baixo valor identificadas]\n\n"
-                        f"🤝 O QUE PODE SER DELEGADO:\n[se aplicável]\n\n"
-                        f"✅ COMO RECUPERAR PELO MENOS 1 HORA POR DIA:\n[sugestão concreta e realista]"
-                    )
-                    res = vida_ia(prompt)
-                    salvar_plano("Tempo", "Análise de rotina", res)
-                    st.session_state['tempo_temp'] = res
-            else:
-                st.warning("Descreva sua rotina.")
-
-        if st.session_state.get('tempo_temp'):
-            st.markdown(f"<div class='card-blue'>{st.session_state['tempo_temp']}</div>", unsafe_allow_html=True)
-            st.download_button("📋 Baixar (.txt)", data=st.session_state['tempo_temp'], file_name="analise_tempo.txt", mime="text/plain")
-
-    # ========================
-    # HÁBITOS
-    # ========================
-    elif st.session_state.pagina == "Habitos":
-        st.header("🔥 Hábitos")
-        st.markdown("Crie e acompanhe hábitos novos.")
-
-        col1, col2 = st.columns(2)
-        with col1:
-            novo_habito = st.text_input("➕ Novo hábito:", placeholder="ex: Beber 2L de água, Ler 10 páginas, Meditar 5min...")
-            if st.button("➕ Adicionar hábito"):
-                if novo_habito.strip() and novo_habito not in st.session_state.habitos_ativos:
-                    st.session_state.habitos_ativos.append(novo_habito)
-                    verificar_conquistas()
-                    st.success(f"✅ Hábito '{novo_habito}' adicionado!")
+                if st.button("🔄 Gerar nova missão (substitui a de hoje)"):
+                    st.session_state.missoes_hoje = []
                     st.rerun()
-        with col2:
+
+        # ========================
+        # ORGANIZADOR DE PROJETOS
+        # ========================
+
+    with _tab_Projetos:
+            st.header("📋 Organizador de Projetos")
+            st.markdown("Qualquer projeto grande — divida em etapas pequenas e gerenciáveis.")
+
+            col1, col2 = st.columns(2)
+            with col1:
+                nome_projeto = st.text_input("📋 Nome do projeto:", placeholder="ex: Abrir minha empresa, Reformar a casa, Casar...")
+                tipo_projeto = st.selectbox("📂 Tipo:", ["Abrir empresa","Reformar casa","Casamento","Viagem","Construção","Faculdade","Concurso","Empreender","Mudança de cidade","Outro"])
+            with col2:
+                prazo_projeto = st.text_input("📅 Prazo desejado:", placeholder="ex: 6 meses, até dezembro...", key="prazo_projeto_input")
+                orcamento_projeto = st.text_input("💰 Orçamento disponível (opcional):", placeholder="ex: R$10.000, ainda não defini...")
+
+            detalhes_projeto = st.text_area("📝 Detalhes do projeto:", height=100,
+                placeholder="ex: Quero abrir uma loja de roupas femininas no bairro onde moro...")
+
+            if st.button("📋 DIVIDIR PROJETO EM ETAPAS"):
+                if nome_projeto.strip():
+                    with st.spinner("Organizando seu projeto..."):
+                        prompt = (
+                            f"Divida este projeto em etapas pequenas e gerenciáveis.\n"
+                            f"Projeto: {nome_projeto}. Tipo: {tipo_projeto}. Prazo: {prazo_projeto or 'não definido'}.\n"
+                            f"Orçamento: {orcamento_projeto or 'não definido'}. Detalhes: {detalhes_projeto or 'não informado'}.\n\n"
+                            f"FORMATO:\n\n"
+                            f"📋 PROJETO: {nome_projeto.upper()}\n\n"
+                            f"🗺️ FASES DO PROJETO:\n\n"
+                            f"FASE 1 — [nome da fase]:\n[etapas dessa fase, cada uma com prazo estimado]\n\n"
+                            f"FASE 2 — [nome da fase]:\n[etapas]\n\n"
+                            f"FASE 3 — [nome da fase]:\n[etapas]\n\n"
+                            f"[continue com quantas fases fizerem sentido]\n\n"
+                            f"💰 ESTIMATIVA DE CUSTOS POR FASE:\n[se houver orçamento envolvido]\n\n"
+                            f"⚠️ MAIORES RISCOS DESSE TIPO DE PROJETO:\n[riscos comuns e como mitigar]\n\n"
+                            f"✅ PRIMEIRA AÇÃO CONCRETA (comece hoje):\n[1 ação imediata]"
+                        )
+                        res = vida_ia(prompt)
+                        salvar_plano("Projeto", nome_projeto, res)
+                        if nome_projeto not in st.session_state.projetos_ativos:
+                            st.session_state.projetos_ativos.append(nome_projeto)
+                        st.session_state['projeto_temp'] = res
+                        for nova in verificar_conquistas():
+                            st.session_state.setdefault('toasts_pendentes', []).append(nova)
+                else:
+                    st.warning("Informe o nome do projeto.")
+
+            if st.session_state.get('projeto_temp'):
+                st.markdown(f"<div class='card-orange'>{st.session_state['projeto_temp']}</div>", unsafe_allow_html=True)
+                for toast in st.session_state.pop('toasts_pendentes', []):
+                    st.markdown(f"<div class='toast-conquista'>🎉 <strong>Nova conquista!</strong><br>{toast['emoji']} {toast['nome']}</div>", unsafe_allow_html=True)
+
+                col_dl, col_sv = st.columns(2)
+                with col_dl:
+                    st.download_button("📋 Baixar (.txt)", data=st.session_state['projeto_temp'],
+                        file_name=f"projeto_{nome_projeto.replace(' ','_') if 'nome_projeto' in dir() else ''}.txt",
+                        mime="text/plain", use_container_width=True)
+                with col_sv:
+                    if st.button("❤️ Salvar", key="sv_proj", use_container_width=True):
+                        st.session_state.planos_salvos.append({
+                            'tipo': 'Projeto', 'titulo': nome_projeto if 'nome_projeto' in dir() else '',
+                            'conteudo': st.session_state['projeto_temp'],
+                            'data': datetime.now().strftime('%d/%m %H:%M'),
+                        })
+                        st.success("❤️ Salvo!")
+
+            if st.session_state.projetos_ativos:
+                st.markdown("<hr class='divider'>", unsafe_allow_html=True)
+                st.markdown("### 📂 Seus projetos ativos")
+                for p in st.session_state.projetos_ativos:
+                    st.markdown(f"<span class='badge'>📋 {p}</span>", unsafe_allow_html=True)
+
+        # ========================
+        # ORGANIZADOR DO TEMPO
+        # ========================
+
+    with _tab_Tempo:
+            st.header("⏰ Organizador do Tempo")
+            st.markdown("Analise onde seu tempo está indo e o que pode mudar.")
+
+            rotina_atual = st.text_area("📝 Descreva sua rotina típica de um dia:", height=150,
+                placeholder="ex: Acordo 7h, trabalho das 8h às 18h, chego em casa e fico no celular até dormir às 23h...")
+
+            if st.button("⏰ ANALISAR MEU TEMPO"):
+                if rotina_atual.strip():
+                    with st.spinner("Analisando sua rotina..."):
+                        prompt = (
+                            f"Analise esta rotina e identifique onde o tempo está sendo desperdiçado.\n"
+                            f"Rotina: {rotina_atual}\n\n"
+                            f"FORMATO:\n\n"
+                            f"⏰ ANÁLISE DO SEU TEMPO\n\n"
+                            f"📊 MAPA DO SEU DIA:\n[resumo das horas em cada tipo de atividade]\n\n"
+                            f"🕳️ ONDE VOCÊ ESTÁ PERDENDO TEMPO:\n[identifique especificamente, com base no que foi descrito]\n\n"
+                            f"⏱️ TEMPO LIVRE REAL DISPONÍVEL:\n[estimativa de quanto tempo de qualidade sobra por dia]\n\n"
+                            f"🗑️ O QUE PODE SER ELIMINADO:\n[atividades de baixo valor identificadas]\n\n"
+                            f"🤝 O QUE PODE SER DELEGADO:\n[se aplicável]\n\n"
+                            f"✅ COMO RECUPERAR PELO MENOS 1 HORA POR DIA:\n[sugestão concreta e realista]"
+                        )
+                        res = vida_ia(prompt)
+                        salvar_plano("Tempo", "Análise de rotina", res)
+                        st.session_state['tempo_temp'] = res
+                else:
+                    st.warning("Descreva sua rotina.")
+
+            if st.session_state.get('tempo_temp'):
+                st.markdown(f"<div class='card-blue'>{st.session_state['tempo_temp']}</div>", unsafe_allow_html=True)
+                st.download_button("📋 Baixar (.txt)", data=st.session_state['tempo_temp'], file_name="analise_tempo.txt", mime="text/plain")
+
+        # ========================
+        # HÁBITOS
+        # ========================
+
+    with _tab_Habitos:
+            st.header("🔥 Hábitos")
+            st.markdown("Crie e acompanhe hábitos novos.")
+
+            col1, col2 = st.columns(2)
+            with col1:
+                novo_habito = st.text_input("➕ Novo hábito:", placeholder="ex: Beber 2L de água, Ler 10 páginas, Meditar 5min...")
+                if st.button("➕ Adicionar hábito"):
+                    if novo_habito.strip() and novo_habito not in st.session_state.habitos_ativos:
+                        st.session_state.habitos_ativos.append(novo_habito)
+                        verificar_conquistas()
+                        st.success(f"✅ Hábito '{novo_habito}' adicionado!")
+                        st.rerun()
+            with col2:
+                if st.session_state.habitos_ativos:
+                    remover = st.selectbox("➖ Remover hábito:", ["Nenhum"] + st.session_state.habitos_ativos)
+                    if st.button("➖ Remover") and remover != "Nenhum":
+                        st.session_state.habitos_ativos.remove(remover)
+                        st.rerun()
+
             if st.session_state.habitos_ativos:
-                remover = st.selectbox("➖ Remover hábito:", ["Nenhum"] + st.session_state.habitos_ativos)
-                if st.button("➖ Remover") and remover != "Nenhum":
-                    st.session_state.habitos_ativos.remove(remover)
+                st.markdown("### 📋 Seus hábitos ativos")
+                for h in st.session_state.habitos_ativos:
+                    st.markdown(f"<span class='badge-verde'>🔥 {h}</span>", unsafe_allow_html=True)
+
+                if st.button("🧠 PEDIR ESTRATÉGIA PARA CONSOLIDAR MEUS HÁBITOS"):
+                    with st.spinner("Criando estratégia..."):
+                        prompt = (
+                            f"Crie uma estratégia para consolidar estes hábitos: {', '.join(st.session_state.habitos_ativos)}.\n\n"
+                            f"FORMATO:\n\n"
+                            f"🔥 ESTRATÉGIA DE HÁBITOS\n\n"
+                            f"[Para cada hábito, sugira: melhor horário, gatilho para lembrar, e como começar pequeno]\n\n"
+                            f"📅 COMO ENCAIXAR TODOS NA ROTINA SEM SOBRECARREGAR:\n[ordem sugerida e timing]\n\n"
+                            f"💡 DICA DE CONSISTÊNCIA:\n[1 técnica prática para não desistir nas primeiras semanas]"
+                        )
+                        res = vida_ia(prompt)
+                        salvar_plano("Hábitos", "Estratégia de hábitos", res)
+                        st.session_state['habito_estrategia_temp'] = res
+
+                if st.session_state.get('habito_estrategia_temp'):
+                    st.markdown(f"<div class='card-green'>{st.session_state['habito_estrategia_temp']}</div>", unsafe_allow_html=True)
+            else:
+                st.info("Nenhum hábito cadastrado ainda. Adicione o primeiro acima!")
+
+        # ========================
+        # DIÁRIO INTELIGENTE
+        # ========================
+
+    with _tab_Diario:
+            st.header("📖 Diário Inteligente")
+            st.markdown("Reflexão guiada de fim de dia.")
+
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                deu_certo = st.text_area("✅ O que deu certo hoje?", height=100)
+            with col2:
+                deu_errado = st.text_area("❌ O que deu errado hoje?", height=100)
+            with col3:
+                melhorar = st.text_area("🔧 Como melhorar amanhã?", height=100)
+
+            if st.button("📖 SALVAR REFLEXÃO DO DIA"):
+                if deu_certo.strip() or deu_errado.strip() or melhorar.strip():
+                    entrada = {
+                        'data': datetime.now().strftime('%d/%m/%Y %H:%M'),
+                        'deu_certo': deu_certo, 'deu_errado': deu_errado, 'melhorar': melhorar,
+                    }
+                    st.session_state.diario_entradas.append(entrada)
+                    verificar_conquistas()
+                    st.success("📖 Reflexão salva no seu diário!")
                     st.rerun()
+                else:
+                    st.warning("Preencha pelo menos um campo.")
 
-        if st.session_state.habitos_ativos:
-            st.markdown("### 📋 Seus hábitos ativos")
-            for h in st.session_state.habitos_ativos:
-                st.markdown(f"<span class='badge-verde'>🔥 {h}</span>", unsafe_allow_html=True)
+            if st.session_state.diario_entradas:
+                st.markdown("<hr class='divider'>", unsafe_allow_html=True)
+                st.markdown(f"### 📚 Suas reflexões ({len(st.session_state.diario_entradas)})")
+                for i, entrada in enumerate(reversed(st.session_state.diario_entradas[-10:])):
+                    with st.expander(f"📖 {entrada['data']}"):
+                        if entrada.get('deu_certo'): st.markdown(f"**✅ Deu certo:** {entrada['deu_certo']}")
+                        if entrada.get('deu_errado'): st.markdown(f"**❌ Deu errado:** {entrada['deu_errado']}")
+                        if entrada.get('melhorar'): st.markdown(f"**🔧 Melhorar:** {entrada['melhorar']}")
 
-            if st.button("🧠 PEDIR ESTRATÉGIA PARA CONSOLIDAR MEUS HÁBITOS"):
-                with st.spinner("Criando estratégia..."):
-                    prompt = (
-                        f"Crie uma estratégia para consolidar estes hábitos: {', '.join(st.session_state.habitos_ativos)}.\n\n"
-                        f"FORMATO:\n\n"
-                        f"🔥 ESTRATÉGIA DE HÁBITOS\n\n"
-                        f"[Para cada hábito, sugira: melhor horário, gatilho para lembrar, e como começar pequeno]\n\n"
-                        f"📅 COMO ENCAIXAR TODOS NA ROTINA SEM SOBRECARREGAR:\n[ordem sugerida e timing]\n\n"
-                        f"💡 DICA DE CONSISTÊNCIA:\n[1 técnica prática para não desistir nas primeiras semanas]"
-                    )
-                    res = vida_ia(prompt)
-                    salvar_plano("Hábitos", "Estratégia de hábitos", res)
-                    st.session_state['habito_estrategia_temp'] = res
+        # ========================
+        # GRANDES METAS
+        # ========================
 
-            if st.session_state.get('habito_estrategia_temp'):
-                st.markdown(f"<div class='card-green'>{st.session_state['habito_estrategia_temp']}</div>", unsafe_allow_html=True)
-        else:
-            st.info("Nenhum hábito cadastrado ainda. Adicione o primeiro acima!")
+    with _tab_Metas:
+            st.header("🏆 Grandes Metas")
+            st.markdown("Acompanhe metas de longo prazo.")
 
-    # ========================
-    # DIÁRIO INTELIGENTE
-    # ========================
-    elif st.session_state.pagina == "Diario":
-        st.header("📖 Diário Inteligente")
-        st.markdown("Reflexão guiada de fim de dia.")
+            col1, col2 = st.columns(2)
+            with col1:
+                nome_meta = st.text_input("🏆 Nome da meta:", placeholder="ex: Comprar casa própria, Trocar de carro...")
+                valor_meta = st.number_input("💰 Valor total necessário (R$):", min_value=0.0, value=0.0, step=1000.0)
+            with col2:
+                valor_atual = st.number_input("💰 Quanto você já tem (R$):", min_value=0.0, value=0.0, step=500.0)
+                prazo_meta = st.text_input("📅 Prazo desejado:", placeholder="ex: 2 anos, até 2028...", key="prazo_meta_input")
 
-        col1, col2, col3 = st.columns(3)
-        with col1:
-            deu_certo = st.text_area("✅ O que deu certo hoje?", height=100)
-        with col2:
-            deu_errado = st.text_area("❌ O que deu errado hoje?", height=100)
-        with col3:
-            melhorar = st.text_area("🔧 Como melhorar amanhã?", height=100)
+            if st.button("🏆 ADICIONAR/ATUALIZAR META"):
+                if nome_meta.strip() and valor_meta > 0:
+                    meta_existente = next((m for m in st.session_state.grandes_metas if m['nome'] == nome_meta), None)
+                    if meta_existente:
+                        meta_existente['valor_total'] = valor_meta
+                        meta_existente['valor_atual'] = valor_atual
+                        meta_existente['prazo'] = prazo_meta
+                    else:
+                        st.session_state.grandes_metas.append({
+                            'nome': nome_meta, 'valor_total': valor_meta, 'valor_atual': valor_atual, 'prazo': prazo_meta,
+                        })
+                    verificar_conquistas()
+                    st.success("🏆 Meta salva!")
+                    st.rerun()
+                else:
+                    st.warning("Informe nome e valor total da meta.")
 
-        if st.button("📖 SALVAR REFLEXÃO DO DIA"):
-            if deu_certo.strip() or deu_errado.strip() or melhorar.strip():
+            if st.session_state.grandes_metas:
+                st.markdown("<hr class='divider'>", unsafe_allow_html=True)
+                st.markdown("### 📊 Suas Metas")
+                for meta in st.session_state.grandes_metas:
+                    pct = min(100, round(meta['valor_atual'] / meta['valor_total'] * 100)) if meta['valor_total'] > 0 else 0
+                    falta = max(0, meta['valor_total'] - meta['valor_atual'])
+                    st.markdown(f"""
+                    <div class="card">
+                        <strong>🏆 {meta['nome']}</strong> — {meta.get('prazo','sem prazo definido')}<br>
+                        <div class="barra-bg" style="margin:8px 0;"><div class="barra-fill" style="width:{pct}%;background:#6366F1;"></div></div>
+                        R$ {meta['valor_atual']:,.2f} de R$ {meta['valor_total']:,.2f} ({pct}%) — faltam R$ {falta:,.2f}
+                    </div>
+                    """, unsafe_allow_html=True)
+
+        # ========================
+        # MODO CRISE
+        # ========================
+
+    with _tab_Crise:
+            st.header("🚨 Modo Crise")
+            st.markdown("Quando a vida sai do controle, vamos reorganizar tudo com você.")
+
+            situacao_crise = st.text_area("O que está acontecendo?", height=120,
+                placeholder="ex: Perdi o emprego, Tive um problema de saúde, Aconteceu algo grave na família...")
+
+            if st.button("🚨 REORGANIZAR MINHA ROTINA"):
+                if situacao_crise.strip():
+                    with st.spinner("Reorganizando com cuidado..."):
+                        notas_txt = ", ".join([f"{a}: {n}/10" for a, n in st.session_state.notas_areas_vida.items()])
+                        prompt = (
+                            f"SITUAÇÃO DE CRISE: {situacao_crise}\n"
+                            f"Notas atuais das áreas de vida: {notas_txt}\n\n"
+                            f"A pessoa está passando por um momento difícil. Ajude a reorganizar a vida dela com cuidado e realismo.\n\n"
+                            f"FORMATO:\n\n"
+                            f"🚨 ACOLHIMENTO:\n[1-2 frases reconhecendo a dificuldade, sem minimizar nem dramatizar]\n\n"
+                            f"⚡ PRIORIDADES IMEDIATAS (próximos 7 dias):\n[o que precisa de atenção AGORA — geralmente segurança financeira/emocional básica]\n\n"
+                            f"📅 ROTINA SIMPLIFICADA TEMPORÁRIA:\n[uma rotina mais leve e realista para esse momento, não a rotina ideal]\n\n"
+                            f"🎯 O QUE PODE ESPERAR:\n[o que NÃO precisa ser resolvido agora, para reduzir a sobrecarga mental]\n\n"
+                            f"🤝 REDE DE APOIO:\n[sugestões de quem/onde buscar apoio para esse tipo de situação]\n\n"
+                            f"💪 PRÓXIMO PASSO QUANDO ESTABILIZAR:\n[1 frase sobre o que vem depois, com esperança realista]"
+                        )
+                        res = vida_ia(prompt, "MODO CRISE: seja acolhedor, realista e prático. A pessoa precisa de clareza e cuidado, não de pressão para produtividade.")
+                        salvar_plano("Modo Crise", situacao_crise[:60], res)
+                        st.session_state['crise_temp'] = res
+                        app_sugerido = detectar_app_recomendado(situacao_crise)
+                        if app_sugerido:
+                            st.session_state['app_sugerido_crise'] = app_sugerido
+                else:
+                    st.warning("Descreva a situação.")
+
+            if st.session_state.get('crise_temp'):
+                st.markdown(f"<div class='card-red'>{st.session_state['crise_temp']}</div>", unsafe_allow_html=True)
+                if st.session_state.get('app_sugerido_crise'):
+                    renderizar_encaminhamento(st.session_state['app_sugerido_crise'])
+                st.download_button("📋 Baixar (.txt)", data=st.session_state['crise_temp'], file_name="modo_crise.txt", mime="text/plain")
+
+        # ========================
+        # REVISÃO NOTURNA
+        # ========================
+
+    with _tab_Revisao:
+            st.header("🌙 Revisão Noturna")
+            st.markdown("Antes de dormir, vamos revisar o dia.")
+
+            cumpriu = st.radio("Você cumpriu sua missão de hoje?", ["Sim, totalmente","Parcialmente","Não consegui"], horizontal=True)
+            pendente = st.text_area("O que ficou pendente?", height=80)
+            mudar_amanha = st.text_area("O que deve mudar amanhã?", height=80)
+
+            if st.button("🌙 SALVAR REVISÃO E DORMIR EM PAZ"):
                 entrada = {
                     'data': datetime.now().strftime('%d/%m/%Y %H:%M'),
-                    'deu_certo': deu_certo, 'deu_errado': deu_errado, 'melhorar': melhorar,
+                    'tipo': 'revisao_noturna',
+                    'cumpriu': cumpriu, 'pendente': pendente, 'mudar_amanha': mudar_amanha,
                 }
                 st.session_state.diario_entradas.append(entrada)
                 verificar_conquistas()
-                st.success("📖 Reflexão salva no seu diário!")
-                st.rerun()
-            else:
-                st.warning("Preencha pelo menos um campo.")
+                st.success("🌙 Revisão salva. Bom descanso!")
 
-        if st.session_state.diario_entradas:
-            st.markdown("<hr class='divider'>", unsafe_allow_html=True)
-            st.markdown(f"### 📚 Suas reflexões ({len(st.session_state.diario_entradas)})")
-            for i, entrada in enumerate(reversed(st.session_state.diario_entradas[-10:])):
-                with st.expander(f"📖 {entrada['data']}"):
-                    if entrada.get('deu_certo'): st.markdown(f"**✅ Deu certo:** {entrada['deu_certo']}")
-                    if entrada.get('deu_errado'): st.markdown(f"**❌ Deu errado:** {entrada['deu_errado']}")
-                    if entrada.get('melhorar'): st.markdown(f"**🔧 Melhorar:** {entrada['melhorar']}")
+        # ========================
+        # RELATÓRIO SEMANAL
+        # ========================
 
-    # ========================
-    # GRANDES METAS
-    # ========================
-    elif st.session_state.pagina == "Metas":
-        st.header("🏆 Grandes Metas")
-        st.markdown("Acompanhe metas de longo prazo.")
+    with _tab_Relatorio:
+            st.header("📈 Relatório Semanal")
 
-        col1, col2 = st.columns(2)
-        with col1:
-            nome_meta = st.text_input("🏆 Nome da meta:", placeholder="ex: Comprar casa própria, Trocar de carro...")
-            valor_meta = st.number_input("💰 Valor total necessário (R$):", min_value=0.0, value=0.0, step=1000.0)
-        with col2:
-            valor_atual = st.number_input("💰 Quanto você já tem (R$):", min_value=0.0, value=0.0, step=500.0)
-            prazo_meta = st.text_input("📅 Prazo desejado:", placeholder="ex: 2 anos, até 2028...", key="prazo_meta_input")
+            total_planos = len(st.session_state.historico_planos)
+            total_missoes = len(st.session_state.missoes_concluidas_hoje)
+            total_diario = len(st.session_state.diario_entradas)
+            total_habitos = len(st.session_state.habitos_ativos)
 
-        if st.button("🏆 ADICIONAR/ATUALIZAR META"):
-            if nome_meta.strip() and valor_meta > 0:
-                meta_existente = next((m for m in st.session_state.grandes_metas if m['nome'] == nome_meta), None)
-                if meta_existente:
-                    meta_existente['valor_total'] = valor_meta
-                    meta_existente['valor_atual'] = valor_atual
-                    meta_existente['prazo'] = prazo_meta
-                else:
-                    st.session_state.grandes_metas.append({
-                        'nome': nome_meta, 'valor_total': valor_meta, 'valor_atual': valor_atual, 'prazo': prazo_meta,
-                    })
-                verificar_conquistas()
-                st.success("🏆 Meta salva!")
-                st.rerun()
-            else:
-                st.warning("Informe nome e valor total da meta.")
+            c1, c2, c3, c4 = st.columns(4)
+            c1.markdown(f"<div class='stat-box'><div class='stat-numero'>{total_planos}</div><div>Planos criados</div></div>", unsafe_allow_html=True)
+            c2.markdown(f"<div class='stat-box'><div class='stat-numero'>{total_missoes}</div><div>Dias com missão completa</div></div>", unsafe_allow_html=True)
+            c3.markdown(f"<div class='stat-box'><div class='stat-numero'>{total_diario}</div><div>Reflexões no diário</div></div>", unsafe_allow_html=True)
+            c4.markdown(f"<div class='stat-box'><div class='stat-numero'>{total_habitos}</div><div>Hábitos em acompanhamento</div></div>", unsafe_allow_html=True)
 
-        if st.session_state.grandes_metas:
-            st.markdown("<hr class='divider'>", unsafe_allow_html=True)
-            st.markdown("### 📊 Suas Metas")
-            for meta in st.session_state.grandes_metas:
-                pct = min(100, round(meta['valor_atual'] / meta['valor_total'] * 100)) if meta['valor_total'] > 0 else 0
-                falta = max(0, meta['valor_total'] - meta['valor_atual'])
-                st.markdown(f"""
-                <div class="card">
-                    <strong>🏆 {meta['nome']}</strong> — {meta.get('prazo','sem prazo definido')}<br>
-                    <div class="barra-bg" style="margin:8px 0;"><div class="barra-fill" style="width:{pct}%;background:#6366F1;"></div></div>
-                    R$ {meta['valor_atual']:,.2f} de R$ {meta['valor_total']:,.2f} ({pct}%) — faltam R$ {falta:,.2f}
-                </div>
-                """, unsafe_allow_html=True)
-
-    # ========================
-    # MODO CRISE
-    # ========================
-    elif st.session_state.pagina == "Crise":
-        st.header("🚨 Modo Crise")
-        st.markdown("Quando a vida sai do controle, vamos reorganizar tudo com você.")
-
-        situacao_crise = st.text_area("O que está acontecendo?", height=120,
-            placeholder="ex: Perdi o emprego, Tive um problema de saúde, Aconteceu algo grave na família...")
-
-        if st.button("🚨 REORGANIZAR MINHA ROTINA"):
-            if situacao_crise.strip():
-                with st.spinner("Reorganizando com cuidado..."):
+            if st.button("📈 GERAR RELATÓRIO COMPLETO DA SEMANA"):
+                with st.spinner("Montando seu relatório..."):
                     notas_txt = ", ".join([f"{a}: {n}/10" for a, n in st.session_state.notas_areas_vida.items()])
+                    ultimas_reflexoes = "; ".join([e.get('deu_certo','') + " " + e.get('deu_errado','') for e in st.session_state.diario_entradas[-7:]])
                     prompt = (
-                        f"SITUAÇÃO DE CRISE: {situacao_crise}\n"
-                        f"Notas atuais das áreas de vida: {notas_txt}\n\n"
-                        f"A pessoa está passando por um momento difícil. Ajude a reorganizar a vida dela com cuidado e realismo.\n\n"
+                        f"Gere um relatório semanal de evolução pessoal.\n"
+                        f"Planos criados na semana: {total_planos}. Dias com missão completa: {total_missoes}.\n"
+                        f"Notas atuais das áreas: {notas_txt}.\n"
+                        f"Reflexões recentes do diário: {ultimas_reflexoes or 'sem reflexões recentes'}.\n"
+                        f"Hábitos ativos: {', '.join(st.session_state.habitos_ativos) if st.session_state.habitos_ativos else 'nenhum'}.\n\n"
                         f"FORMATO:\n\n"
-                        f"🚨 ACOLHIMENTO:\n[1-2 frases reconhecendo a dificuldade, sem minimizar nem dramatizar]\n\n"
-                        f"⚡ PRIORIDADES IMEDIATAS (próximos 7 dias):\n[o que precisa de atenção AGORA — geralmente segurança financeira/emocional básica]\n\n"
-                        f"📅 ROTINA SIMPLIFICADA TEMPORÁRIA:\n[uma rotina mais leve e realista para esse momento, não a rotina ideal]\n\n"
-                        f"🎯 O QUE PODE ESPERAR:\n[o que NÃO precisa ser resolvido agora, para reduzir a sobrecarga mental]\n\n"
-                        f"🤝 REDE DE APOIO:\n[sugestões de quem/onde buscar apoio para esse tipo de situação]\n\n"
-                        f"💪 PRÓXIMO PASSO QUANDO ESTABILIZAR:\n[1 frase sobre o que vem depois, com esperança realista]"
-                    )
-                    res = vida_ia(prompt, "MODO CRISE: seja acolhedor, realista e prático. A pessoa precisa de clareza e cuidado, não de pressão para produtividade.")
-                    salvar_plano("Modo Crise", situacao_crise[:60], res)
-                    st.session_state['crise_temp'] = res
-                    app_sugerido = detectar_app_recomendado(situacao_crise)
-                    if app_sugerido:
-                        st.session_state['app_sugerido_crise'] = app_sugerido
-            else:
-                st.warning("Descreva a situação.")
-
-        if st.session_state.get('crise_temp'):
-            st.markdown(f"<div class='card-red'>{st.session_state['crise_temp']}</div>", unsafe_allow_html=True)
-            if st.session_state.get('app_sugerido_crise'):
-                renderizar_encaminhamento(st.session_state['app_sugerido_crise'])
-            st.download_button("📋 Baixar (.txt)", data=st.session_state['crise_temp'], file_name="modo_crise.txt", mime="text/plain")
-
-    # ========================
-    # REVISÃO NOTURNA
-    # ========================
-    elif st.session_state.pagina == "Revisao":
-        st.header("🌙 Revisão Noturna")
-        st.markdown("Antes de dormir, vamos revisar o dia.")
-
-        cumpriu = st.radio("Você cumpriu sua missão de hoje?", ["Sim, totalmente","Parcialmente","Não consegui"], horizontal=True)
-        pendente = st.text_area("O que ficou pendente?", height=80)
-        mudar_amanha = st.text_area("O que deve mudar amanhã?", height=80)
-
-        if st.button("🌙 SALVAR REVISÃO E DORMIR EM PAZ"):
-            entrada = {
-                'data': datetime.now().strftime('%d/%m/%Y %H:%M'),
-                'tipo': 'revisao_noturna',
-                'cumpriu': cumpriu, 'pendente': pendente, 'mudar_amanha': mudar_amanha,
-            }
-            st.session_state.diario_entradas.append(entrada)
-            verificar_conquistas()
-            st.success("🌙 Revisão salva. Bom descanso!")
-
-    # ========================
-    # RELATÓRIO SEMANAL
-    # ========================
-    elif st.session_state.pagina == "Relatorio":
-        st.header("📈 Relatório Semanal")
-
-        total_planos = len(st.session_state.historico_planos)
-        total_missoes = len(st.session_state.missoes_concluidas_hoje)
-        total_diario = len(st.session_state.diario_entradas)
-        total_habitos = len(st.session_state.habitos_ativos)
-
-        c1, c2, c3, c4 = st.columns(4)
-        c1.markdown(f"<div class='stat-box'><div class='stat-numero'>{total_planos}</div><div>Planos criados</div></div>", unsafe_allow_html=True)
-        c2.markdown(f"<div class='stat-box'><div class='stat-numero'>{total_missoes}</div><div>Dias com missão completa</div></div>", unsafe_allow_html=True)
-        c3.markdown(f"<div class='stat-box'><div class='stat-numero'>{total_diario}</div><div>Reflexões no diário</div></div>", unsafe_allow_html=True)
-        c4.markdown(f"<div class='stat-box'><div class='stat-numero'>{total_habitos}</div><div>Hábitos em acompanhamento</div></div>", unsafe_allow_html=True)
-
-        if st.button("📈 GERAR RELATÓRIO COMPLETO DA SEMANA"):
-            with st.spinner("Montando seu relatório..."):
-                notas_txt = ", ".join([f"{a}: {n}/10" for a, n in st.session_state.notas_areas_vida.items()])
-                ultimas_reflexoes = "; ".join([e.get('deu_certo','') + " " + e.get('deu_errado','') for e in st.session_state.diario_entradas[-7:]])
-                prompt = (
-                    f"Gere um relatório semanal de evolução pessoal.\n"
-                    f"Planos criados na semana: {total_planos}. Dias com missão completa: {total_missoes}.\n"
-                    f"Notas atuais das áreas: {notas_txt}.\n"
-                    f"Reflexões recentes do diário: {ultimas_reflexoes or 'sem reflexões recentes'}.\n"
-                    f"Hábitos ativos: {', '.join(st.session_state.habitos_ativos) if st.session_state.habitos_ativos else 'nenhum'}.\n\n"
-                    f"FORMATO:\n\n"
-                    f"📈 RELATÓRIO SEMANAL — {st.session_state.usuario.upper()}\n\n"
-                    f"🏆 DESTAQUES DA SEMANA:\n[reconheça o que foi bem]\n\n"
-                    f"⚠️ PADRÃO DE ATENÇÃO:\n[algo que se repetiu e merece ajuste]\n\n"
-                    f"📊 EVOLUÇÃO POR ÁREA:\n[comente brevemente as áreas com base nas notas]\n\n"
-                    f"🎯 FOCO PARA A PRÓXIMA SEMANA:\n[1-2 prioridades claras]\n\n"
-                    f"💬 MENSAGEM DO SEU GERENTE PESSOAL:\n[1-2 frases motivadoras e realistas para a próxima semana]"
-                )
-                res = vida_ia(prompt)
-                salvar_plano("Relatório Semanal", datetime.now().strftime('%d/%m/%Y'), res)
-                st.session_state['relatorio_temp'] = res
-
-        if st.session_state.get('relatorio_temp'):
-            st.markdown(f"<div class='card-dark'>{st.session_state['relatorio_temp']}</div>", unsafe_allow_html=True)
-            st.download_button("📋 Baixar relatório (.txt)", data=st.session_state['relatorio_temp'], file_name="relatorio_semanal.txt", mime="text/plain")
-
-    # ========================
-    # SISTEMA DE CONQUISTAS
-    # ========================
-    elif st.session_state.pagina == "Conquistas":
-        st.header("🎖️ Sistema de Conquistas")
-
-        col_conq1, col_conq2 = st.columns(2)
-        for i, c in enumerate(CONQUISTAS_DEFINIDAS):
-            col = col_conq1 if i % 2 == 0 else col_conq2
-            desbloqueada = c['id'] in st.session_state.conquistas_desbloqueadas
-            classe = "conquista-card" if desbloqueada else "conquista-card conquista-bloqueada"
-            with col:
-                st.markdown(f"""
-                <div class="{classe}">
-                    <div class="conquista-emoji">{c['emoji'] if desbloqueada else '🔒'}</div>
-                    <div>
-                        <div style="font-weight:600;">{c['nome']}</div>
-                        <div style="font-size:0.78em;color:#888;">{'Desbloqueada' if desbloqueada else 'Bloqueada'}</div>
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
-
-        pct_conquistas = round(len(st.session_state.conquistas_desbloqueadas) / len(CONQUISTAS_DEFINIDAS) * 100)
-        st.markdown(f"<div class='card' style='text-align:center;'>🎖️ Você desbloqueou <strong>{len(st.session_state.conquistas_desbloqueadas)}/{len(CONQUISTAS_DEFINIDAS)}</strong> conquistas ({pct_conquistas}%)</div>", unsafe_allow_html=True)
-
-    # ========================
-    # CENTRAL DE DECISÕES
-    # ========================
-    elif st.session_state.pagina == "Decisoes":
-        st.header("❤️ Central de Decisões")
-        st.markdown("Tem uma dúvida importante? Vamos analisar vantagens, riscos e impacto nos seus objetivos.")
-
-        duvida = st.text_area("💭 Qual decisão você está em dúvida?", height=100,
-            placeholder="ex: Mudo de emprego? Compro esse carro? Faço esse curso?")
-        contexto_decisao = st.text_area("📋 Contexto adicional:", height=80,
-            placeholder="ex: O novo emprego paga 20% mais mas é mais distante de casa...")
-
-        if st.button("❤️ ANALISAR ESSA DECISÃO"):
-            if duvida.strip():
-                with st.spinner("Analisando..."):
-                    notas_txt = ", ".join([f"{a}: {n}/10" for a, n in st.session_state.notas_areas_vida.items()])
-                    prompt = (
-                        f"Ajude a analisar esta decisão.\n"
-                        f"Decisão: {duvida}\nContexto: {contexto_decisao or 'não informado'}\n"
-                        f"Notas atuais das áreas de vida da pessoa: {notas_txt}\n\n"
-                        f"FORMATO:\n\n"
-                        f"❤️ ANÁLISE DA DECISÃO\n\n"
-                        f"✅ VANTAGENS:\n[liste com base no contexto]\n\n"
-                        f"⚠️ RISCOS E DESVANTAGENS:\n[liste com honestidade]\n\n"
-                        f"💰 IMPACTO FINANCEIRO/PRÁTICO:\n[se aplicável]\n\n"
-                        f"🎯 IMPACTO NOS SEUS OBJETIVOS DE VIDA:\n[considerando as áreas que a pessoa já avaliou]\n\n"
-                        f"🧠 CAMINHO SUGERIDO:\n[uma sugestão clara, mas deixando explícito que a decisão final é da pessoa]"
+                        f"📈 RELATÓRIO SEMANAL — {st.session_state.usuario.upper()}\n\n"
+                        f"🏆 DESTAQUES DA SEMANA:\n[reconheça o que foi bem]\n\n"
+                        f"⚠️ PADRÃO DE ATENÇÃO:\n[algo que se repetiu e merece ajuste]\n\n"
+                        f"📊 EVOLUÇÃO POR ÁREA:\n[comente brevemente as áreas com base nas notas]\n\n"
+                        f"🎯 FOCO PARA A PRÓXIMA SEMANA:\n[1-2 prioridades claras]\n\n"
+                        f"💬 MENSAGEM DO SEU GERENTE PESSOAL:\n[1-2 frases motivadoras e realistas para a próxima semana]"
                     )
                     res = vida_ia(prompt)
-                    salvar_plano("Decisão", duvida[:60], res)
-                    st.session_state['decisao_temp'] = res
-                    app_sugerido = detectar_app_recomendado(duvida + " " + contexto_decisao)
-                    if app_sugerido:
-                        st.session_state['app_sugerido_decisao'] = app_sugerido
-            else:
-                st.warning("Descreva sua dúvida.")
+                    salvar_plano("Relatório Semanal", datetime.now().strftime('%d/%m/%Y'), res)
+                    st.session_state['relatorio_temp'] = res
 
-        if st.session_state.get('decisao_temp'):
-            st.markdown(f"<div class='card-pink'>{st.session_state['decisao_temp']}</div>", unsafe_allow_html=True)
-            if st.session_state.get('app_sugerido_decisao'):
-                renderizar_encaminhamento(st.session_state['app_sugerido_decisao'])
-            st.markdown("""<div class="disclaimer">⚠️ Esta análise é um apoio à reflexão, não uma recomendação definitiva — a decisão final e a responsabilidade por ela são sempre suas.</div>""", unsafe_allow_html=True)
-            st.download_button("📋 Baixar (.txt)", data=st.session_state['decisao_temp'], file_name="analise_decisao.txt", mime="text/plain")
+            if st.session_state.get('relatorio_temp'):
+                st.markdown(f"<div class='card-dark'>{st.session_state['relatorio_temp']}</div>", unsafe_allow_html=True)
+                st.download_button("📋 Baixar relatório (.txt)", data=st.session_state['relatorio_temp'], file_name="relatorio_semanal.txt", mime="text/plain")
+
+        # ========================
+        # SISTEMA DE CONQUISTAS
+        # ========================
+
+    with _tab_Conquistas:
+            st.header("🎖️ Sistema de Conquistas")
+
+            col_conq1, col_conq2 = st.columns(2)
+            for i, c in enumerate(CONQUISTAS_DEFINIDAS):
+                col = col_conq1 if i % 2 == 0 else col_conq2
+                desbloqueada = c['id'] in st.session_state.conquistas_desbloqueadas
+                classe = "conquista-card" if desbloqueada else "conquista-card conquista-bloqueada"
+                with col:
+                    st.markdown(f"""
+                    <div class="{classe}">
+                        <div class="conquista-emoji">{c['emoji'] if desbloqueada else '🔒'}</div>
+                        <div>
+                            <div style="font-weight:600;">{c['nome']}</div>
+                            <div style="font-size:0.78em;color:#888;">{'Desbloqueada' if desbloqueada else 'Bloqueada'}</div>
+                        </div>
+                    </div>
+                    """, unsafe_allow_html=True)
+
+            pct_conquistas = round(len(st.session_state.conquistas_desbloqueadas) / len(CONQUISTAS_DEFINIDAS) * 100)
+            st.markdown(f"<div class='card' style='text-align:center;'>🎖️ Você desbloqueou <strong>{len(st.session_state.conquistas_desbloqueadas)}/{len(CONQUISTAS_DEFINIDAS)}</strong> conquistas ({pct_conquistas}%)</div>", unsafe_allow_html=True)
+
+        # ========================
+        # CENTRAL DE DECISÕES
+        # ========================
+
+    with _tab_Decisoes:
+            st.header("❤️ Central de Decisões")
+            st.markdown("Tem uma dúvida importante? Vamos analisar vantagens, riscos e impacto nos seus objetivos.")
+
+            duvida = st.text_area("💭 Qual decisão você está em dúvida?", height=100,
+                placeholder="ex: Mudo de emprego? Compro esse carro? Faço esse curso?")
+            contexto_decisao = st.text_area("📋 Contexto adicional:", height=80,
+                placeholder="ex: O novo emprego paga 20% mais mas é mais distante de casa...")
+
+            if st.button("❤️ ANALISAR ESSA DECISÃO"):
+                if duvida.strip():
+                    with st.spinner("Analisando..."):
+                        notas_txt = ", ".join([f"{a}: {n}/10" for a, n in st.session_state.notas_areas_vida.items()])
+                        prompt = (
+                            f"Ajude a analisar esta decisão.\n"
+                            f"Decisão: {duvida}\nContexto: {contexto_decisao or 'não informado'}\n"
+                            f"Notas atuais das áreas de vida da pessoa: {notas_txt}\n\n"
+                            f"FORMATO:\n\n"
+                            f"❤️ ANÁLISE DA DECISÃO\n\n"
+                            f"✅ VANTAGENS:\n[liste com base no contexto]\n\n"
+                            f"⚠️ RISCOS E DESVANTAGENS:\n[liste com honestidade]\n\n"
+                            f"💰 IMPACTO FINANCEIRO/PRÁTICO:\n[se aplicável]\n\n"
+                            f"🎯 IMPACTO NOS SEUS OBJETIVOS DE VIDA:\n[considerando as áreas que a pessoa já avaliou]\n\n"
+                            f"🧠 CAMINHO SUGERIDO:\n[uma sugestão clara, mas deixando explícito que a decisão final é da pessoa]"
+                        )
+                        res = vida_ia(prompt)
+                        salvar_plano("Decisão", duvida[:60], res)
+                        st.session_state['decisao_temp'] = res
+                        app_sugerido = detectar_app_recomendado(duvida + " " + contexto_decisao)
+                        if app_sugerido:
+                            st.session_state['app_sugerido_decisao'] = app_sugerido
+                else:
+                    st.warning("Descreva sua dúvida.")
+
+            if st.session_state.get('decisao_temp'):
+                st.markdown(f"<div class='card-pink'>{st.session_state['decisao_temp']}</div>", unsafe_allow_html=True)
+                if st.session_state.get('app_sugerido_decisao'):
+                    renderizar_encaminhamento(st.session_state['app_sugerido_decisao'])
+                st.markdown("""<div class="disclaimer">⚠️ Esta análise é um apoio à reflexão, não uma recomendação definitiva — a decisão final e a responsabilidade por ela são sempre suas.</div>""", unsafe_allow_html=True)
+                st.download_button("📋 Baixar (.txt)", data=st.session_state['decisao_temp'], file_name="analise_decisao.txt", mime="text/plain")
+
+    # --- RODAPÉ ---
+    st.markdown(
+        "<div style='text-align:center;color:#999;font-size:0.8em;margin-top:60px;'>"
+        "© 2026 Vida Inteligente — Gerente Pessoal de Vida com IA · Quiz Com Prêmios"
+        "</div>", unsafe_allow_html=True
+    )
 
 # --- RODAPÉ ---
 st.markdown(
